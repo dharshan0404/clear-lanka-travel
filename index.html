@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="supabase-config.js" defer></script>
+  <script src="routes.js" defer></script>
   <script src="script.js" defer></script>
   <script type="application/ld+json">
   {
@@ -31,7 +32,6 @@
     "description": "Sri Lanka travel planning help with transparent taxi prices, verified local guides, custom itineraries, and practical visitor safety advice.",
     "areaServed": { "@type": "Country", "name": "Sri Lanka" },
     "email": "hello@clearlankatravel.com",
-    "telephone": "+94-77-000-0000",
     "knowsAbout": ["Sri Lanka travel", "airport transfers", "private drivers", "local guides", "custom itineraries", "visitor safety", "taxi fare calculator"]
   }
   </script>
@@ -124,10 +124,13 @@
       <div class="container hero-grid">
         <!-- Left Hero Copy -->
         <div class="hero-copy">
+          <p class="hero-custom-eyebrow" id="hero-custom-eyebrow" hidden></p>
           <h1 class="hero-editorial-title">
             <span data-i18n="hero_editorial_p1">Sri Lanka travel,</span><br />
             <em class="hero-gold-accent" data-i18n="hero_editorial_p2">made clear.</em>
+            <span class="hero-custom-title" id="hero-custom-title"></span>
           </h1>
+          <p class="hero-custom-lead" id="hero-custom-lead" hidden></p>
 
           <!-- Horizontal Trust Metrics Row Matching Mockup -->
           <div class="hero-trust-metrics" aria-label="Service guarantees">
@@ -497,7 +500,7 @@
             <!-- Right Side: Calculation Result Box -->
             <div class="calc-results-panel">
               <div class="result-header">
-                <span class="verified-tag">✓ <span data-i18n="calc_res_verified">Verified Fair Rate</span></span>
+                <span class="verified-tag"><span class="verified-mark">✓ </span><span data-i18n="calc_res_verified">Verified Fair Rate</span></span>
                 <span class="live-update-tag" data-i18n="calc_res_status">Live Estimate</span>
               </div>
 
@@ -882,6 +885,12 @@
               <a href="#calculator" class="dest-link" data-dest-preset="kandy">Check taxi fare to Kandy →</a>
             </div>
           </article>
+        </div>
+
+        <!-- Filled from Owner Studio (Hotels / Stays) -->
+        <div id="stays" hidden>
+          <h3 class="stays-heading" data-i18n="stays_heading">Places to stay</h3>
+          <div class="destination-grid" id="stays-grid"></div>
         </div>
       </div>
     </section>

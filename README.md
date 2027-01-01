@@ -2,6 +2,10 @@
 
 A mobile-first static website for a transparent Sri Lanka travel-help service.
 
+## Build
+
+`npm install && npm run build` writes the site to `dist/client`. The live GitHub Pages site serves the repository root and does not need the build. If `.openai/hosting.json` exists, the build also prepares the OpenAI Sites output.
+
 ## Preview
 
 Run a local server from this directory:
@@ -20,13 +24,17 @@ Run `supabase/migrations/001_customer_profiles.sql` in the project SQL editor to
 
 ## Owner configuration
 
-Update the `CONFIG` object at the top of `script.js` with the owner's real:
+Set these in Owner Studio under Contact, or update the `CONFIG` object at the top of `script.js`:
 
 - WhatsApp number (country code, no `+` or spaces)
 - Display phone number
 - Enquiry email
 
 The enquiry form intentionally opens the visitor's email application, so no credentials or backend are required. For production, connect the form to the owner's preferred form service or server endpoint.
+
+## Fares
+
+Confirmed fares live in `routes.js`, and Owner Studio's Taxi fares page can add or override them. A route without a fare shows "Ask for a quote" instead of a guess.
 
 ## Future chat integration
 
@@ -44,7 +52,11 @@ The visible “Chat with us — Coming soon” affordance is intentionally nonfu
 
 ## Admin CMS
 
-The admin interface manages homepage copy, prices, services, tours/projects, hotels/stays, places, travel guidance, partners, testimonials, media uploads, contact details, themes, section visibility and section ordering. Changes persist in Supabase and published content is loaded by the public website.
+Owner Studio manages homepage copy, taxi fares, services, tours, stays, places, travel guidance, partners, testimonials, media uploads, contact details, theme, card layout, section visibility and section order. Changes persist in Supabase and the public site loads them on each visit.
+
+- Published items are added after the cards built into `index.html`. Layout & theme can switch the built-in cards off per group.
+- Sample rows from `002_site_cms.sql` have no `updated_by`, so they stay off the site until someone edits them.
+- Homepage wording is written in English and shows only in English. Other languages keep their translations.
 
 Production operations should also maintain:
 

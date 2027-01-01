@@ -3522,3 +3522,46 @@ button, input, select, textarea {
     transition: none;
   }
 }
+
+/* -------------------------------------------------------------
+   Owner Studio content, themes and card layouts
+------------------------------------------------------------- */
+[hidden] { display: none !important; }
+
+.hero-custom-title { display: none !important; }
+.has-custom-title > * { display: none !important; }
+.has-custom-title > .hero-custom-title { display: inline !important; }
+.hero-custom-eyebrow { margin: 0 0 10px; font-weight: 700; color: #deb36e; }
+.hero-custom-lead { margin: -22px 0 32px; max-width: 54ch; color: rgba(255, 255, 255, 0.85); }
+
+.stays-heading { margin: 44px 0 20px; font-size: 1.5rem; color: var(--green); }
+.studio-subtitle { display: block; color: var(--muted); margin-bottom: 8px; }
+.studio-price { display: block; color: var(--green); margin: 8px 0; }
+
+/* A route with no confirmed fare must not carry fare promises */
+.needs-quote .verified-tag { background: #fef3c7; color: #78350f; }
+.needs-quote .verified-mark,
+.needs-quote .result-perks li:first-child,
+.needs-quote .live-update-tag,
+.needs-quote .fb-result-badge,
+.needs-quote .fb-res-toll { display: none; }
+
+:root[data-theme="ocean"] { --green: #0c3b5e; --deep: #07263d; --leaf: #1b6a9c; }
+:root[data-theme="sunset"] { --green: #6b2f1d; --deep: #431b10; --leaf: #a8502f; }
+
+:root[data-theme="ocean"] .hero { background: radial-gradient(circle at 75% 35%, #15507c 0%, #0c3b5e 50%, #07263d 100%); }
+:root[data-theme="sunset"] .hero { background: radial-gradient(circle at 75% 35%, #8a4029 0%, #6b2f1d 50%, #431b10 100%); }
+
+@media (min-width: 861px) {
+  :root[data-card-layout="compact"] .itinerary-grid,
+  :root[data-card-layout="compact"] .international-reviews-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  :root[data-card-layout="compact"] .destination-grid,
+  :root[data-card-layout="compact"] .partner-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  :root[data-card-layout="compact"] .service-grid { gap: 12px; }
+}
+:root[data-card-layout="list"] .itinerary-grid,
+:root[data-card-layout="list"] .destination-grid,
+:root[data-card-layout="list"] .partner-grid,
+:root[data-card-layout="list"] .service-grid,
+:root[data-card-layout="list"] .international-reviews-grid { grid-template-columns: 1fr; }
+:root[data-card-layout="list"] .service-card { grid-column: auto; min-height: 0; }
