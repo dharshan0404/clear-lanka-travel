@@ -99,8 +99,8 @@ const I18N = {
     serv1_desc: "Start relaxed with a punctual driver holding a name board at arrivals, a guaranteed fixed price, and expressway tolls settled.",
     serv2_title: "Dedicated Chauffeurs & Cars",
     serv2_desc: "Hire a reliable English-speaking driver for 3, 7, or 14 days. Vehicle fuel, insurance, and driver meals/lodging are fully covered.",
-    serv3_title: "Certified Local Guides",
-    serv3_desc: "Discover UNESCO heritage sites, secret tea country hikes, street food walks, and wildlife safaris with licensed local experts.",
+    serv3_title: "Local Guides",
+    serv3_desc: "Discover UNESCO heritage sites, secret tea country hikes, street food walks, and wildlife safaris with local experts.",
     serv4_title: "Bespoke Itinerary Planning",
     serv4_desc: "A customized travel route designed around your pace, travel style, and interests—not an inflexible pre-packaged bus tour.",
     serv5_title: "Boutique Stays & Food Gems",
@@ -174,7 +174,7 @@ const I18N = {
     part_vlabel: "Verified Driver Pick",
     part1_role: "Senior Chauffeur-Guide · Islandwide",
     part1_desc: "Punctual English-speaking chauffeurs with immaculate AC sedans and KDH vans. No commission stops, guaranteed.",
-    part2_role: "Licensed Naturalist · Central Highlands",
+    part2_role: "Local Guide · Central Highlands",
     part2_desc: "Lifelong Ella local guiding immersive tea plantation hikes, secluded waterfalls, and railway heritage stories.",
     part_avail_btn: "Check Availability on WhatsApp →",
     trust_kicker: "Why Clear Lanka",
@@ -184,7 +184,7 @@ const I18N = {
     t1_title: "100% Transparent Rates",
     t1_desc: "Every quote clearly states whether highway tolls, fuel, and waiting charges are included. No unexpected surcharge at arrival.",
     t2_title: "Identity-Verified Locals",
-    t2_desc: "We check National ID, driver licenses, passenger insurance, vehicle safety, and traveler reviews before connecting you.",
+    t2_desc: "We check National ID, driver licenses, passenger insurance, and vehicle safety before connecting you.",
     t3_title: "Zero Sales Pressure",
     t3_desc: "Compare prices freely. If our quote isn't the best for your budget, we encourage you to shop around with our tips in hand.",
     t4_title: "Real-Time WhatsApp Support",
@@ -225,14 +225,8 @@ const I18N = {
     fb_btn_estimate: "GET FARE ESTIMATE",
     promise_kicker: "Our Transparency Promise",
     part3_role: "Marine & Safari Specialist · Mirissa & Yala",
-    part3_desc: "Licensed naturalist specializing in ethical blue whale watching cruises from Mirissa harbor and leopard 4x4 safaris in Yala National Park.",
-    testi_kicker: "Real International Travellers",
-    testi_heading: "Loved by Explorers Worldwide",
-    testi_lead: "Over 1,200+ guests from Europe, Asia, and the Americas have trusted our honest, transparent local drivers.",
-    testi1_text: "“Our driver was exactly where promised at Colombo Airport holding our name board. The price matched the quote to the exact rupee, and we felt looked after without ever being pressured into tourist shops. Best decision for Sri Lanka!”",
-    testi2_text: "“Communication en français via WhatsApp très claire et rapide ! Chauffeur ponctuel, van climatisé d’une propreté exemplaire et conseils précieux pour visiter Sigiriya tôt le matin sans foule.”",
-    testi3_text: "“价格透明公道，没有任何绕路或者强制购物店！司机师傅非常细心，帮我们买到了康提往返埃勒的高山茶园火车票，中文沟通也特别顺畅，强烈推荐。”",
-    testi4_text: "“Превосходный сервис! Встретили в аэропорту Коломбо точно вовремя, машина чистая с отличным кондиционером. Фиксированная цена без скрытых доплат. Очень дружелюбный водитель.”",
+    part3_desc: "Specializing in ethical blue whale watching cruises from Mirissa harbor and leopard 4x4 safaris in Yala National Park.",
+    testi_heading: "What our guests say",
     concierge_badge: "🌍 6 Languages Supported",
     concierge_name: "Clear Lanka Guest Concierge Team",
     concierge_desc: "Fluent assistance in English, Tamil, Chinese, French, German & Russian via WhatsApp.",
@@ -449,13 +443,7 @@ const I18N = {
     promise_kicker: "எங்கள் வெளிப்படைத்தன்மை உறுதிமொழி",
     part3_role: "கடல் மற்றும் சவாரி நிபுணர் · மிரிசா & யாலா",
     part3_desc: "மிரிசா துறைமுகத்தில் இருந்து நீலத் திமிங்கிலம் பார்க்கும் பயணங்கள் மற்றும் யாலா தேசிய பூங்காவில் 4x4 சிறுத்தை சவாரிகளில் நிபுணத்துவம் பெற்ற உரிமம் பெற்ற இயற்கை வழிகாட்டி.",
-    testi_kicker: "உண்மையான சர்வதேச பயணிகள்",
-    testi_heading: "உலகெங்கிலும் உள்ள பயணிகளால் விரும்பப்படுகிறது",
-    testi_lead: "ஐரோப்பா, ஆசியா மற்றும் அமெரிக்காவைச் சேர்ந்த 1,200க்கும் மேற்பட்ட பயணிகள் எங்கள் நேர்மையான, வெளிப்படையான உள்ளூர் ஓட்டுநர்களை நம்பியுள்ளனர்.",
-    testi1_text: "“கொழும்பு விமான நிலையத்தில் எங்கள் பெயர்ப் பலகையை ஏந்தியவாறு ஓட்டுநர் சரியான நேரத்தில் இருந்தார். கட்டணம் கூறியவாறே இருந்தது. எந்தவித தேவையற்ற கடைகளுக்கும் எங்களை வற்புறுத்தவில்லை. மிகச் சிறந்த அனுபவம்!”",
-    testi2_text: "“வாட்ஸ்அப் மூலம் மிக விரைவான தகவல் தொடர்பு! சரியான நேரத்தில் வந்த ஓட்டுநர், சுத்தமான ஏசி வேன் மற்றும் கூட்ட நெரிசலின்றி சிகிரியாவைப் பார்வையிட சிறந்த உள்ளூர் ஆலோசனைகளை வழங்கினார்.”",
-    testi3_text: "“விலை முற்றிலும் வெளிப்படையானது, மறைமுக கட்டணங்கள் இல்லை! எங்கள் ஓட்டுநர் மிகவும் கவனமாக இருந்தார், கண்டி-எல்லா ரயில் டிக்கெட்டுகளைப் பெற உதவினார். மிகவும் பரிந்துரைக்கத்தக்கது.”",
-    testi4_text: "“அருமையான சேவை! கொழும்பு விமான நிலையத்தில் சரியான நேரத்தில் வரவேற்றார், சிறந்த குளிரூட்டப்பட்ட வாகனம். மறைமுக கட்டணங்கள் இல்லாத நிலையான விலை.”",
+    testi_heading: "எங்கள் விருந்தினர்களின் கருத்துகள்",
     concierge_badge: "🌍 6 மொழிகள் ஆதரிக்கப்படுகின்றன",
     concierge_name: "கிளியர் லங்கா பயண வரவேற்பு குழு",
     concierge_desc: "வாட்ஸ்அப் வழியாக ஆங்கிலம், தமிழ், சீனம், பிரெஞ்சு, ஜெர்மன் மற்றும் ரஷ்ய மொழிகளில் உடனடி உதவி.",
@@ -546,7 +534,7 @@ const I18N = {
     serv2_title: "全程专车司机与包车",
     serv2_desc: "可按3天、7天或14天包车。车辆燃油、全险、司机食宿全包。",
     serv3_title: "官方认证当地向导",
-    serv3_desc: "持证当地专家带您探访联合国教科文组织遗址、秘密茶山徒步、地道市集与野生动物游猎。",
+    serv3_desc: "当地专家带您探访联合国教科文组织遗址、秘密茶山徒步、地道市集与野生动物游猎。",
     serv4_title: "个性化定制行程",
     serv4_desc: "根据您的节奏、兴趣和预算量身定制路线，拒绝刻板赶路的大巴游。",
     serv5_title: "精品度假美宿与地道美食",
@@ -620,7 +608,7 @@ const I18N = {
     part_vlabel: "认证星级司机",
     part1_role: "高级车队主管 · 环岛接送",
     part1_desc: "英语流利、车况极佳的轿车与面包车队。恪守无购物店承诺。",
-    part2_role: "持证自然学家 · 中部高地",
+    part2_role: "当地向导 · 中部高地",
     part2_desc: "埃拉当地向导，带领您深入茶园徒步、寻访秘境瀑布与铁路历史传奇故事。",
     part_avail_btn: "在 WhatsApp 查看档期 →",
     trust_kicker: "为何选择 Clear Lanka",
@@ -671,14 +659,8 @@ const I18N = {
     fb_btn_estimate: "立即估算车费",
     promise_kicker: "清晰透明服务承诺",
     part3_role: "海洋观鲸与国家公园向导 · 米瑞莎与雅拉",
-    part3_desc: "专业持证自然向导，专注于米瑞莎出海观蓝鲸与雅拉国家公园寻找锡兰花豹的四驱越野猎游，严守生态保护准则。",
-    testi_kicker: "全球旅行者真实评价",
-    testi_heading: "深受来自世界各地游客的信赖",
-    testi_lead: "已有超过 1,200 位来自欧洲、亚洲和美洲的游客选择了我们诚实透明的本地司机服务。",
-    testi1_text: "“司机在科伦坡机场出口举牌准时等候。实际收费与报价分毫不差，没有任何强制购物店，态度非常专业友善，让我们全家在斯里兰卡玩得十分安心！”",
-    testi2_text: "“WhatsApp 沟通响应极其迅速！司机准点守信，九座空调面包车一尘不染，还建议我们清晨人少时登顶狮子岩，避开了酷暑和大批游客，体验极佳。”",
-    testi3_text: "“价格透明公道，没有任何绕路或者强制购物店！司机师傅非常细心，帮我们买到了康提往返埃勒的高山茶园火车票，沟通也特别顺畅，强烈推荐。”",
-    testi4_text: "“卓越的服务！在科伦坡机场准时接到我们，车辆干净且空调舒适。全程一口价没有任何附加收费，司机在去雅拉国家公园的路上还帮我们介绍了当地风土人情。”",
+    part3_desc: "专注于米瑞莎出海观蓝鲸与雅拉国家公园寻找锡兰花豹的四驱越野猎游，严守生态保护准则。",
+    testi_heading: "客人评价",
     concierge_badge: "🌍 支持 6 种主流语言",
     concierge_name: "Clear Lanka 多语种专属客服团队",
     concierge_desc: "通过 WhatsApp 提供英语、泰米尔语、中文、法语、德语及俄语的一对一出行咨询与行程协助。",
@@ -710,14 +692,14 @@ const I18N = {
     nav_login: "Espace Voyageur",
     hero_eyebrow: "Aide locale · Réponses sincères · 0 commission cachée",
     hero_title: "Le voyage au Sri Lanka,<br><em>en toute clarté.</em>",
-    hero_lead: "Organisez votre séjour avec des chauffeurs locaux certifiés, des tarifs de taxi transparents, des circuits sur mesure et des conseils avisés.",
+    hero_lead: "Organisez votre séjour avec des chauffeurs locaux vérifiés, des tarifs de taxi transparents, des circuits sur mesure et des conseils avisés.",
     hero_btn_calc: "Calculer mon tarif taxi ↓",
     hero_btn_whatsapp: "Demander sur WhatsApp →",
     trust_nofees: "0% frais de réservation",
-    trust_verified: "Chauffeurs locaux certifiés",
+    trust_verified: "Chauffeurs locaux vérifiés",
     trust_clearprice: "Prix fixes & transparents",
     trust_support: "Assistance WhatsApp 24/7",
-    badge_verified: "Chauffeur Privé Certifié",
+    badge_verified: "Chauffeur Privé Vérifié",
     badge_tolls: "Péages Inclus",
     hero_card_sub: "Berline privée climatisée · 1–3 passagers · 2 grands bagages",
     hero_card_allinc: "Tout compris",
@@ -768,8 +750,8 @@ const I18N = {
     serv1_desc: "Accueil ponctuel avec pancarte personnalisée aux arrivées, tarif fixe garanti et péages inclus.",
     serv2_title: "Chauffeurs Privés Dévoués",
     serv2_desc: "Location avec chauffeur pour 3, 7 ou 14 jours. Carburant, assurance et hébergement du chauffeur couverts.",
-    serv3_title: "Guides Locaux Certifiés",
-    serv3_desc: "Explorez les sites UNESCO, les plantations de thé et les réserves sauvages avec des guides officiels agréés.",
+    serv3_title: "Guides Locaux",
+    serv3_desc: "Explorez les sites UNESCO, les plantations de thé et les réserves sauvages avec des guides locaux.",
     serv4_title: "Création d'Itinéraires Sur Mesure",
     serv4_desc: "Un itinéraire adapté à votre rythme et vos centres d'intérêt, loin des circuits touristiques impersonnels.",
     serv5_title: "Adresses Secrètes & Gastronomie",
@@ -840,7 +822,7 @@ const I18N = {
     part_kicker: "Vérifiés Personnellement",
     part_heading: "Chauffeurs & Guides Locaux<br><em>Recommandés avec Fierté.</em>",
     part_lead: "Chaque partenaire est rencontré en personne, contrôlé et engagé sur la transparence des tarifs.",
-    part_vlabel: "Chauffeur Certifié",
+    part_vlabel: "Chauffeur Vérifié",
     part1_role: "Chauffeur-Guide Senior · Tout le pays",
     part1_desc: "Chauffeurs ponctuels avec berlines et vans impeccables. Zéro arrêt commission garanti.",
     part2_role: "Guide Naturaliste · Hautes Terres",
@@ -878,7 +860,7 @@ const I18N = {
     form_message: "Parlez-nous un peu de votre voyage :",
     form_send_email: "Envoyer ma demande par email ↗",
     form_privacy_note: "Respect absolu de vos données. Zéro spam ni publicité.",
-    footer_tagline: "Tarifs de taxi transparents, chauffeurs locaux certifiés et conseils sincères pour votre voyage au Sri Lanka.",
+    footer_tagline: "Tarifs de taxi transparents, chauffeurs locaux vérifiés et conseils sincères pour votre voyage au Sri Lanka.",
     footer_emer_title: "Urgences Nationales au Sri Lanka :",
     nav_partners: "Chauffeurs Vérifiés",
     header_book_btn: "BOOK NOW / INQUIRY",
@@ -894,14 +876,8 @@ const I18N = {
     fb_btn_estimate: "ESTIMER LE TARIF",
     promise_kicker: "Notre Promesse de Transparence",
     part3_role: "Spécialiste Marin & Safari · Mirissa & Yala",
-    part3_desc: "Naturaliste certifié organisant des sorties d’observation des baleines bleues à Mirissa et des safaris 4x4 léopards au parc de Yala.",
-    testi_kicker: "Témoignages de Voyageurs",
-    testi_heading: "Plébiscité par les Voyageurs du Monde Entier",
-    testi_lead: "Plus de 1 200 voyageurs d’Europe, d’Asie et des Amériques font confiance à nos chauffeurs locaux honnêtes et transparents.",
-    testi1_text: "“Notre chauffeur était ponctuel à l’aéroport de Colombo avec notre nom. Le tarif correspondait au centime près au devis sans aucun arrêt forcé dans les boutiques à touristes. Le meilleur choix !”",
-    testi2_text: "“Communication en français via WhatsApp très claire et rapide ! Chauffeur ponctuel, van climatisé d’une propreté exemplaire et conseils précieux pour visiter Sigiriya tôt le matin sans foule.”",
-    testi3_text: "“Tarif 100% transparent et sans détours commerciaux ! Notre chauffeur nous a aidés à obtenir nos billets de train Kandy-Ella et son accueil était chaleureux. À recommander vivement.”",
-    testi4_text: "“Service impeccable ! Prise en charge ponctuelle à l’aéroport, véhicule climatisé très propre et prix fixe sans surprise. Un chauffeur très professionnel.”",
+    part3_desc: "Guide local organisant des sorties d’observation des baleines bleues à Mirissa et des safaris 4x4 léopards au parc de Yala.",
+    testi_heading: "L’avis de nos voyageurs",
     concierge_badge: "🌍 6 Langues Prises en Charge",
     concierge_name: "Équipe de Conciergerie Clear Lanka",
     concierge_desc: "Assistance personnalisée via WhatsApp en anglais, tamoul, chinois, français, allemand et russe.",
@@ -979,7 +955,7 @@ const I18N = {
     calc_meta_dist: "Entfernung",
     perk_tolls: "Sämtliche Autobahnmauten & Benzin inklusive",
     perk_airport: "Flugverfolgung & persönliche Namensschild-Abholung",
-    perk_driver: "Englischsprachiger, lizenzierter Fahrer",
+    perk_driver: "Englischsprachiger, geprüfter Fahrer",
     perk_door: "Bequemer Haus-zu-Haus-Service mit Klimaanlage",
     perk_pay: "Direkte Barzahlung an den Fahrer ohne Überraschungen",
     calc_btn_whatsapp: "Diesen Preis auf WhatsApp sichern ↗",
@@ -991,7 +967,7 @@ const I18N = {
     serv1_desc: "Entspannt ankommen: Ihr Fahrer erwartet Sie mit Namensschild in der Ankunftshalle, Festpreis und Mautgebühren inklusive.",
     serv2_title: "Private Chauffeure & Rundreisen",
     serv2_desc: "Mieten Sie einen Chauffeur für 3, 7 oder 14 Tage. Benzin, Versicherung, Mahlzeiten und Unterkunft des Fahrers sind voll abgedeckt.",
-    serv3_title: "Lizenzierte Reiseleiter",
+    serv3_title: "Lokale Reiseleiter",
     serv3_desc: "Erleben Sie UNESCO-Weltkulturerbestätten, Teeplantagen-Wanderungen und Wildtier-Safaris mit geprüften Guides.",
     serv4_title: "Individuelle Reiseplanung",
     serv4_desc: "Ihre maßgeschneiderte Reiseroute – angepasst an Ihr Reisetempo, persönliche Interessen und Budget.",
@@ -1066,7 +1042,7 @@ const I18N = {
     part_vlabel: "Geprüfter Fahrer",
     part1_role: "Senior Chauffeur-Guide · Landesweit",
     part1_desc: "Pünktliche, gepflegte Fahrzeuge mit zuverlässigen englischsprachigen Fahrern. Garantiert ohne Provisionsstopps.",
-    part2_role: "Lizenzierter Naturführer · Hochland",
+    part2_role: "Lokaler Guide · Hochland",
     part2_desc: "Einheimischer Guide aus Ella für authentische Wanderungen durch Teeplantagen und zu versteckten Wasserfällen.",
     part_avail_btn: "Verfügbarkeit auf WhatsApp prüfen →",
     trust_kicker: "Warum Clear Lanka",
@@ -1117,14 +1093,8 @@ const I18N = {
     fb_btn_estimate: "FAHRPREIS BERECHNEN",
     promise_kicker: "Unser Transparenzversprechen",
     part3_role: "Meeres- & Safari-Spezialist · Mirissa & Yala",
-    part3_desc: "Zertifizierter Naturführer für ethische Blauwal-Beobachtung in Mirissa und Allrad-Leoparden-Safaris im Yala-Nationalpark.",
-    testi_kicker: "Echte Internationale Reisende",
-    testi_heading: "Geschätzt von Reisenden weltweit",
-    testi_lead: "Über 1.200 Gäste aus Europa, Asien und Amerika vertrauen auf unsere ehrlichen und transparenten lokalen Chauffeure.",
-    testi1_text: "“Unser Fahrer stand pünktlich mit Namensschild am Flughafen Colombo. Der Preis stimmte auf die Rupie genau und wir wurden nie in Touristenläden gedrängt. Die beste Entscheidung für Sri Lanka!”",
-    testi2_text: "“Schnelle und klare Kommunikation über WhatsApp! Pünktlicher Fahrer, blitzsauberer klimatisierter Van und wertvolle Insidertipps, um Sigiriya frühmorgens ohne Touristenmassen zu besteigen.”",
-    testi3_text: "“Absolut transparente Preise ohne unerwünschte Zwischenstopps! Unser Fahrer hat uns sogar geholfen, Tickets für den Panoramazug Kandy–Ella zu bekommen. Uneingeschränkt empfehlenswert.”",
-    testi4_text: "“Hervorragender Service! Zuverlässige Abholung am Flughafen Colombo, sauberes Auto mit starker Klimaanlage und Festpreis ohne Überraschungen. Sehr freundlicher Fahrer.”",
+    part3_desc: "Lokaler Guide für ethische Blauwal-Beobachtung in Mirissa und Allrad-Leoparden-Safaris im Yala-Nationalpark.",
+    testi_heading: "Das sagen unsere Gäste",
     concierge_badge: "🌍 6 Sprachen Unterstützt",
     concierge_name: "Clear Lanka Gäste-Concierge-Team",
     concierge_desc: "Schnelle Betreuung via WhatsApp auf Englisch, Tamil, Chinesisch, Französisch, Deutsch und Russisch.",
@@ -1214,7 +1184,7 @@ const I18N = {
     serv1_desc: "Встреча в зоне прилета с табличкой, фиксированная цена и оплаченные скоростные трассы.",
     serv2_title: "Аренда авто с личным водителем",
     serv2_desc: "Машина с водителем на 3, 7 или 14 дней. Топливо, страховка, питание и ночлег водителя полностью включены.",
-    serv3_title: "Лицензированные гиды",
+    serv3_title: "Местные гиды",
     serv3_desc: "Знакомство с наследием ЮНЕСКО, трекинг по чайным холмам, дегустации и сафари с сертифицированными экспертами.",
     serv4_title: "Индивидуальные авторские туры",
     serv4_desc: "Маршрут под ваш темп, дату и бюджет — никакой спешки и душных больших автобусов.",
@@ -1289,7 +1259,7 @@ const I18N = {
     part_vlabel: "Проверенный водитель",
     part1_role: "Старший водитель-гид · По всему острову",
     part1_desc: "Пунктуальные англоговорящие водители на ухоженных авто. Никаких навязанных магазинов.",
-    part2_role: "Лицензированный гид · Горные районы",
+    part2_role: "Местный гид · Горные районы",
     part2_desc: "Коренной житель Эллы: трекинг по чайным тропам, уединенные водопады и история мостов.",
     part_avail_btn: "Узнать график в WhatsApp →",
     trust_kicker: "Почему Clear Lanka",
@@ -1340,14 +1310,8 @@ const I18N = {
     fb_btn_estimate: "РАССЧИТАТЬ СТОИМОСТЬ",
     promise_kicker: "Наша гарантия честности",
     part3_role: "Гид по океану и сафари · Мирисса и Яла",
-    part3_desc: "Лицензированный натуралист: этичное наблюдение за синими китами в Мириссе и джип-сафари 4х4 на леопардов в парке Яла.",
-    testi_kicker: "Отзывы международных путешественников",
-    testi_heading: "Нам доверяют путешественники со всего мира",
-    testi_lead: "Более 1 200 гостей из Европы, Азии и Америки доверили свои поездки нашим честным и надежным водителям.",
-    testi1_text: "“Водитель встретил нас в аэропорту Коломбо с табличкой точно в срок. Цена совпала до последней рупии, без заездов в магазины с комиссией. Отличный сервис!”",
-    testi2_text: "“Отличная и оперативная поддержка в WhatsApp! Пунктуальный водитель, идеальная чистота в микроавтобусе и полезные советы для утреннего посещения Сигирии без очередей.”",
-    testi3_text: "“Честная и фиксированная цена без скрытых условий и навязчивых магазинов! Водитель помог купить билеты на поезд Канди — Элла, очень доброжелательный и аккуратный на дорогах.”",
-    testi4_text: "“Превосходный сервис! Встретили в аэропорту Коломбо точно вовремя, машина чистая с отличным кондиционером. Фиксированная цена без скрытых доплат. Очень дружелюбный водитель.”",
+    part3_desc: "Местный гид: этичное наблюдение за синими китами в Мириссе и джип-сафари 4х4 на леопардов в парке Яла.",
+    testi_heading: "Отзывы наших гостей",
     concierge_badge: "🌍 Поддержка 6 языков",
     concierge_name: "Многоязычная служба поддержки Clear Lanka",
     concierge_desc: "Поддержка в WhatsApp на английском, тамильском, китайском, французском, немецком и русском языках.",
@@ -1978,54 +1942,6 @@ function refreshContactLinks() {
 
 const yearEl = document.querySelector('#year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-/* ==========================================================================
-   Testimonial Carousel with Avatar Photos
-   ========================================================================== */
-const testimonials = [
-  {
-    quote: 'Our driver was exactly where promised at Colombo Airport holding our name board. The price matched the quote to the dollar, and we felt looked after without ever being pressured into tourist shops. Best decision we made for Sri Lanka!',
-    photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80',
-    initials: 'AM',
-    name: 'Anna & Marc',
-    trip: 'Germany · 12-day trip across Sri Lanka'
-  },
-  {
-    quote: 'The price check on WhatsApp saved us from paying $120 for an airport taxi that should have cost $70. The advice was quick, warm, and genuinely useful—not pushy at all.',
-    photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80',
-    initials: 'JT',
-    name: 'Jamie T.',
-    trip: 'United Kingdom · Solo traveller'
-  },
-  {
-    quote: 'Our guide in Ella was wonderful with our children and adjusted the hiking pace when rain arrived. That kind of local care made the whole trip memorable.',
-    photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80',
-    initials: 'SR',
-    name: 'Sofia & Family',
-    trip: 'Spain · Family holiday'
-  }
-];
-
-document.querySelectorAll('.dots button').forEach((button, index) => {
-  button.addEventListener('click', () => {
-    const item = testimonials[index];
-    const bq = document.querySelector('.testimonial-wrap blockquote');
-    const avatarImg = document.querySelector('.guest-avatar-img');
-    const ini = document.querySelector('.guest-avatar-fallback');
-    const name = document.querySelector('.guest b');
-    const trip = document.querySelector('.guest small');
-    const dotsWrap = document.querySelector('.dots');
-
-    if (bq) bq.textContent = item.quote;
-    if (avatarImg) avatarImg.src = item.photo;
-    if (ini) ini.textContent = item.initials;
-    if (name) name.textContent = item.name;
-    if (trip) trip.textContent = item.trip;
-
-    document.querySelectorAll('.dots button').forEach((dot, i) => dot.classList.toggle('active', i === index));
-    if (dotsWrap) dotsWrap.setAttribute('aria-label', `Testimonial ${index + 1} of ${testimonials.length}`);
-  });
-});
 
 /* ==========================================================================
    Hero Visual Photo Showcase Switcher
