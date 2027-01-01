@@ -11,19 +11,27 @@ const CONFIG = {
   email: 'hello@clearlankatravel.com'
 };
 
-// Local storage admin override (from local Admin CMS)
-const adminContent = JSON.parse(localStorage.getItem('clearLankaAdminContent') || '{}');
-Object.assign(CONFIG, {
-  whatsappNumber: adminContent.whatsappNumber || CONFIG.whatsappNumber,
-  displayPhone: adminContent.displayPhone || CONFIG.displayPhone,
-  email: adminContent.email || CONFIG.email
-});
+// Values that ship with the site. Owner Studio saves every field, so a saved value
+// that still equals one of these means "not customised" and is ignored.
+const PLACEHOLDER_CONTACT = { ...CONFIG };
+const STUDIO_TEXT_DEFAULTS = {
+  heroEyebrow: 'Local help. Honest answers.',
+  heroTitle: 'Sri Lanka travel, made clear.',
+  heroLead: 'Plan your Sri Lanka trip with verified local drivers and guides, transparent taxi prices, and scam-aware advice that puts you—not a middleman—first.'
+};
+let studioContent = {};
 
 /* ==========================================================================
    Comprehensive Multilingual Dictionaries (EN, TA, ZH, FR, DE, RU)
    ========================================================================== */
 const I18N = {
   en: {
+    quote_price: "Ask for a quote",
+    quote_tag: "No set fare yet",
+    quote_via: "No set fare for this route yet",
+    quote_cta: "Ask for a quote on WhatsApp ↗",
+    quote_tbc: "Confirmed with your quote",
+    stays_heading: "Places to stay",
     announcement_text: "Planning your Sri Lanka holiday? Direct WhatsApp quotes within 15 minutes.",
     nav_calculator: "Fare Calculator",
     nav_services: "Services",
@@ -91,8 +99,8 @@ const I18N = {
     serv1_desc: "Start relaxed with a punctual driver holding a name board at arrivals, a guaranteed fixed price, and expressway tolls settled.",
     serv2_title: "Dedicated Chauffeurs & Cars",
     serv2_desc: "Hire a reliable English-speaking driver for 3, 7, or 14 days. Vehicle fuel, insurance, and driver meals/lodging are fully covered.",
-    serv3_title: "Certified Local Guides",
-    serv3_desc: "Discover UNESCO heritage sites, secret tea country hikes, street food walks, and wildlife safaris with licensed local experts.",
+    serv3_title: "Local Guides",
+    serv3_desc: "Discover UNESCO heritage sites, secret tea country hikes, street food walks, and wildlife safaris with local experts.",
     serv4_title: "Bespoke Itinerary Planning",
     serv4_desc: "A customized travel route designed around your pace, travel style, and interests—not an inflexible pre-packaged bus tour.",
     serv5_title: "Boutique Stays & Food Gems",
@@ -166,7 +174,7 @@ const I18N = {
     part_vlabel: "Verified Driver Pick",
     part1_role: "Senior Chauffeur-Guide · Islandwide",
     part1_desc: "Punctual English-speaking chauffeurs with immaculate AC sedans and KDH vans. No commission stops, guaranteed.",
-    part2_role: "Licensed Naturalist · Central Highlands",
+    part2_role: "Local Guide · Central Highlands",
     part2_desc: "Lifelong Ella local guiding immersive tea plantation hikes, secluded waterfalls, and railway heritage stories.",
     part_avail_btn: "Check Availability on WhatsApp →",
     trust_kicker: "Why Clear Lanka",
@@ -176,7 +184,7 @@ const I18N = {
     t1_title: "100% Transparent Rates",
     t1_desc: "Every quote clearly states whether highway tolls, fuel, and waiting charges are included. No unexpected surcharge at arrival.",
     t2_title: "Identity-Verified Locals",
-    t2_desc: "We check National ID, driver licenses, passenger insurance, vehicle safety, and traveler reviews before connecting you.",
+    t2_desc: "We check National ID, driver licenses, passenger insurance, and vehicle safety before connecting you.",
     t3_title: "Zero Sales Pressure",
     t3_desc: "Compare prices freely. If our quote isn't the best for your budget, we encourage you to shop around with our tips in hand.",
     t4_title: "Real-Time WhatsApp Support",
@@ -217,14 +225,8 @@ const I18N = {
     fb_btn_estimate: "GET FARE ESTIMATE",
     promise_kicker: "Our Transparency Promise",
     part3_role: "Marine & Safari Specialist · Mirissa & Yala",
-    part3_desc: "Licensed naturalist specializing in ethical blue whale watching cruises from Mirissa harbor and leopard 4x4 safaris in Yala National Park.",
-    testi_kicker: "Real International Travellers",
-    testi_heading: "Loved by Explorers Worldwide",
-    testi_lead: "Over 1,200+ guests from Europe, Asia, and the Americas have trusted our honest, transparent local drivers.",
-    testi1_text: "“Our driver was exactly where promised at Colombo Airport holding our name board. The price matched the quote to the exact rupee, and we felt looked after without ever being pressured into tourist shops. Best decision for Sri Lanka!”",
-    testi2_text: "“Communication en français via WhatsApp très claire et rapide ! Chauffeur ponctuel, van climatisé d’une propreté exemplaire et conseils précieux pour visiter Sigiriya tôt le matin sans foule.”",
-    testi3_text: "“价格透明公道，没有任何绕路或者强制购物店！司机师傅非常细心，帮我们买到了康提往返埃勒的高山茶园火车票，中文沟通也特别顺畅，强烈推荐。”",
-    testi4_text: "“Превосходный сервис! Встретили в аэропорту Коломбо точно вовремя, машина чистая с отличным кондиционером. Фиксированная цена без скрытых доплат. Очень дружелюбный водитель.”",
+    part3_desc: "Specializing in ethical blue whale watching cruises from Mirissa harbor and leopard 4x4 safaris in Yala National Park.",
+    testi_heading: "What our guests say",
     concierge_badge: "🌍 6 Languages Supported",
     concierge_name: "Clear Lanka Guest Concierge Team",
     concierge_desc: "Fluent assistance in English, Tamil, Chinese, French, German & Russian via WhatsApp.",
@@ -241,6 +243,12 @@ const I18N = {
   },
 
   ta: {
+    quote_price: "கட்டணத்தைக் கேளுங்கள்",
+    quote_tag: "நிர்ணயித்த கட்டணம் இல்லை",
+    quote_via: "இந்த வழித்தடத்திற்கு இன்னும் நிர்ணயித்த கட்டணம் இல்லை",
+    quote_cta: "வாட்ஸ்அப்பில் கட்டணம் கேளுங்கள் ↗",
+    quote_tbc: "கட்டணத்துடன் உறுதி செய்யப்படும்",
+    stays_heading: "தங்குமிடங்கள்",
     announcement_text: "இலங்கை விடுமுறைக்கு திட்டமிடுகிறீர்களா? 15 நிமிடங்களில் நேரடி வாட்ஸ்அப் கட்டண விபரம்.",
     nav_calculator: "கட்டண கணிப்பான்",
     nav_services: "சேவைகள்",
@@ -435,13 +443,7 @@ const I18N = {
     promise_kicker: "எங்கள் வெளிப்படைத்தன்மை உறுதிமொழி",
     part3_role: "கடல் மற்றும் சவாரி நிபுணர் · மிரிசா & யாலா",
     part3_desc: "மிரிசா துறைமுகத்தில் இருந்து நீலத் திமிங்கிலம் பார்க்கும் பயணங்கள் மற்றும் யாலா தேசிய பூங்காவில் 4x4 சிறுத்தை சவாரிகளில் நிபுணத்துவம் பெற்ற உரிமம் பெற்ற இயற்கை வழிகாட்டி.",
-    testi_kicker: "உண்மையான சர்வதேச பயணிகள்",
-    testi_heading: "உலகெங்கிலும் உள்ள பயணிகளால் விரும்பப்படுகிறது",
-    testi_lead: "ஐரோப்பா, ஆசியா மற்றும் அமெரிக்காவைச் சேர்ந்த 1,200க்கும் மேற்பட்ட பயணிகள் எங்கள் நேர்மையான, வெளிப்படையான உள்ளூர் ஓட்டுநர்களை நம்பியுள்ளனர்.",
-    testi1_text: "“கொழும்பு விமான நிலையத்தில் எங்கள் பெயர்ப் பலகையை ஏந்தியவாறு ஓட்டுநர் சரியான நேரத்தில் இருந்தார். கட்டணம் கூறியவாறே இருந்தது. எந்தவித தேவையற்ற கடைகளுக்கும் எங்களை வற்புறுத்தவில்லை. மிகச் சிறந்த அனுபவம்!”",
-    testi2_text: "“வாட்ஸ்அப் மூலம் மிக விரைவான தகவல் தொடர்பு! சரியான நேரத்தில் வந்த ஓட்டுநர், சுத்தமான ஏசி வேன் மற்றும் கூட்ட நெரிசலின்றி சிகிரியாவைப் பார்வையிட சிறந்த உள்ளூர் ஆலோசனைகளை வழங்கினார்.”",
-    testi3_text: "“விலை முற்றிலும் வெளிப்படையானது, மறைமுக கட்டணங்கள் இல்லை! எங்கள் ஓட்டுநர் மிகவும் கவனமாக இருந்தார், கண்டி-எல்லா ரயில் டிக்கெட்டுகளைப் பெற உதவினார். மிகவும் பரிந்துரைக்கத்தக்கது.”",
-    testi4_text: "“அருமையான சேவை! கொழும்பு விமான நிலையத்தில் சரியான நேரத்தில் வரவேற்றார், சிறந்த குளிரூட்டப்பட்ட வாகனம். மறைமுக கட்டணங்கள் இல்லாத நிலையான விலை.”",
+    testi_heading: "எங்கள் விருந்தினர்களின் கருத்துகள்",
     concierge_badge: "🌍 6 மொழிகள் ஆதரிக்கப்படுகின்றன",
     concierge_name: "கிளியர் லங்கா பயண வரவேற்பு குழு",
     concierge_desc: "வாட்ஸ்அப் வழியாக ஆங்கிலம், தமிழ், சீனம், பிரெஞ்சு, ஜெர்மன் மற்றும் ரஷ்ய மொழிகளில் உடனடி உதவி.",
@@ -458,6 +460,12 @@ const I18N = {
   },
 
   zh: {
+    quote_price: "请咨询报价",
+    quote_tag: "暂无固定价格",
+    quote_via: "此路线暂无固定价格",
+    quote_cta: "在 WhatsApp 咨询报价 ↗",
+    quote_tbc: "报价时确认",
+    stays_heading: "住宿推荐",
     announcement_text: "正在计划您的斯里兰卡假期？15分钟内提供直接 WhatsApp / 微信报价。",
     nav_calculator: "车费计算器",
     nav_services: "服务项目",
@@ -526,7 +534,7 @@ const I18N = {
     serv2_title: "全程专车司机与包车",
     serv2_desc: "可按3天、7天或14天包车。车辆燃油、全险、司机食宿全包。",
     serv3_title: "官方认证当地向导",
-    serv3_desc: "持证当地专家带您探访联合国教科文组织遗址、秘密茶山徒步、地道市集与野生动物游猎。",
+    serv3_desc: "当地专家带您探访联合国教科文组织遗址、秘密茶山徒步、地道市集与野生动物游猎。",
     serv4_title: "个性化定制行程",
     serv4_desc: "根据您的节奏、兴趣和预算量身定制路线，拒绝刻板赶路的大巴游。",
     serv5_title: "精品度假美宿与地道美食",
@@ -600,7 +608,7 @@ const I18N = {
     part_vlabel: "认证星级司机",
     part1_role: "高级车队主管 · 环岛接送",
     part1_desc: "英语流利、车况极佳的轿车与面包车队。恪守无购物店承诺。",
-    part2_role: "持证自然学家 · 中部高地",
+    part2_role: "当地向导 · 中部高地",
     part2_desc: "埃拉当地向导，带领您深入茶园徒步、寻访秘境瀑布与铁路历史传奇故事。",
     part_avail_btn: "在 WhatsApp 查看档期 →",
     trust_kicker: "为何选择 Clear Lanka",
@@ -651,14 +659,8 @@ const I18N = {
     fb_btn_estimate: "立即估算车费",
     promise_kicker: "清晰透明服务承诺",
     part3_role: "海洋观鲸与国家公园向导 · 米瑞莎与雅拉",
-    part3_desc: "专业持证自然向导，专注于米瑞莎出海观蓝鲸与雅拉国家公园寻找锡兰花豹的四驱越野猎游，严守生态保护准则。",
-    testi_kicker: "全球旅行者真实评价",
-    testi_heading: "深受来自世界各地游客的信赖",
-    testi_lead: "已有超过 1,200 位来自欧洲、亚洲和美洲的游客选择了我们诚实透明的本地司机服务。",
-    testi1_text: "“司机在科伦坡机场出口举牌准时等候。实际收费与报价分毫不差，没有任何强制购物店，态度非常专业友善，让我们全家在斯里兰卡玩得十分安心！”",
-    testi2_text: "“WhatsApp 沟通响应极其迅速！司机准点守信，九座空调面包车一尘不染，还建议我们清晨人少时登顶狮子岩，避开了酷暑和大批游客，体验极佳。”",
-    testi3_text: "“价格透明公道，没有任何绕路或者强制购物店！司机师傅非常细心，帮我们买到了康提往返埃勒的高山茶园火车票，沟通也特别顺畅，强烈推荐。”",
-    testi4_text: "“卓越的服务！在科伦坡机场准时接到我们，车辆干净且空调舒适。全程一口价没有任何附加收费，司机在去雅拉国家公园的路上还帮我们介绍了当地风土人情。”",
+    part3_desc: "专注于米瑞莎出海观蓝鲸与雅拉国家公园寻找锡兰花豹的四驱越野猎游，严守生态保护准则。",
+    testi_heading: "客人评价",
     concierge_badge: "🌍 支持 6 种主流语言",
     concierge_name: "Clear Lanka 多语种专属客服团队",
     concierge_desc: "通过 WhatsApp 提供英语、泰米尔语、中文、法语、德语及俄语的一对一出行咨询与行程协助。",
@@ -675,6 +677,12 @@ const I18N = {
   },
 
   fr: {
+    quote_price: "Demandez un devis",
+    quote_tag: "Pas encore de tarif fixe",
+    quote_via: "Pas encore de tarif fixe pour ce trajet",
+    quote_cta: "Demander un devis sur WhatsApp ↗",
+    quote_tbc: "Confirmé avec votre devis",
+    stays_heading: "Où séjourner",
     announcement_text: "Vous préparez vos vacances au Sri Lanka ? Devis WhatsApp direct en moins de 15 minutes.",
     nav_calculator: "Calculateur de Tarif",
     nav_services: "Services",
@@ -684,14 +692,14 @@ const I18N = {
     nav_login: "Espace Voyageur",
     hero_eyebrow: "Aide locale · Réponses sincères · 0 commission cachée",
     hero_title: "Le voyage au Sri Lanka,<br><em>en toute clarté.</em>",
-    hero_lead: "Organisez votre séjour avec des chauffeurs locaux certifiés, des tarifs de taxi transparents, des circuits sur mesure et des conseils avisés.",
+    hero_lead: "Organisez votre séjour avec des chauffeurs locaux vérifiés, des tarifs de taxi transparents, des circuits sur mesure et des conseils avisés.",
     hero_btn_calc: "Calculer mon tarif taxi ↓",
     hero_btn_whatsapp: "Demander sur WhatsApp →",
     trust_nofees: "0% frais de réservation",
-    trust_verified: "Chauffeurs locaux certifiés",
+    trust_verified: "Chauffeurs locaux vérifiés",
     trust_clearprice: "Prix fixes & transparents",
     trust_support: "Assistance WhatsApp 24/7",
-    badge_verified: "Chauffeur Privé Certifié",
+    badge_verified: "Chauffeur Privé Vérifié",
     badge_tolls: "Péages Inclus",
     hero_card_sub: "Berline privée climatisée · 1–3 passagers · 2 grands bagages",
     hero_card_allinc: "Tout compris",
@@ -742,8 +750,8 @@ const I18N = {
     serv1_desc: "Accueil ponctuel avec pancarte personnalisée aux arrivées, tarif fixe garanti et péages inclus.",
     serv2_title: "Chauffeurs Privés Dévoués",
     serv2_desc: "Location avec chauffeur pour 3, 7 ou 14 jours. Carburant, assurance et hébergement du chauffeur couverts.",
-    serv3_title: "Guides Locaux Certifiés",
-    serv3_desc: "Explorez les sites UNESCO, les plantations de thé et les réserves sauvages avec des guides officiels agréés.",
+    serv3_title: "Guides Locaux",
+    serv3_desc: "Explorez les sites UNESCO, les plantations de thé et les réserves sauvages avec des guides locaux.",
     serv4_title: "Création d'Itinéraires Sur Mesure",
     serv4_desc: "Un itinéraire adapté à votre rythme et vos centres d'intérêt, loin des circuits touristiques impersonnels.",
     serv5_title: "Adresses Secrètes & Gastronomie",
@@ -814,7 +822,7 @@ const I18N = {
     part_kicker: "Vérifiés Personnellement",
     part_heading: "Chauffeurs & Guides Locaux<br><em>Recommandés avec Fierté.</em>",
     part_lead: "Chaque partenaire est rencontré en personne, contrôlé et engagé sur la transparence des tarifs.",
-    part_vlabel: "Chauffeur Certifié",
+    part_vlabel: "Chauffeur Vérifié",
     part1_role: "Chauffeur-Guide Senior · Tout le pays",
     part1_desc: "Chauffeurs ponctuels avec berlines et vans impeccables. Zéro arrêt commission garanti.",
     part2_role: "Guide Naturaliste · Hautes Terres",
@@ -852,7 +860,7 @@ const I18N = {
     form_message: "Parlez-nous un peu de votre voyage :",
     form_send_email: "Envoyer ma demande par email ↗",
     form_privacy_note: "Respect absolu de vos données. Zéro spam ni publicité.",
-    footer_tagline: "Tarifs de taxi transparents, chauffeurs locaux certifiés et conseils sincères pour votre voyage au Sri Lanka.",
+    footer_tagline: "Tarifs de taxi transparents, chauffeurs locaux vérifiés et conseils sincères pour votre voyage au Sri Lanka.",
     footer_emer_title: "Urgences Nationales au Sri Lanka :",
     nav_partners: "Chauffeurs Vérifiés",
     header_book_btn: "BOOK NOW / INQUIRY",
@@ -868,14 +876,8 @@ const I18N = {
     fb_btn_estimate: "ESTIMER LE TARIF",
     promise_kicker: "Notre Promesse de Transparence",
     part3_role: "Spécialiste Marin & Safari · Mirissa & Yala",
-    part3_desc: "Naturaliste certifié organisant des sorties d’observation des baleines bleues à Mirissa et des safaris 4x4 léopards au parc de Yala.",
-    testi_kicker: "Témoignages de Voyageurs",
-    testi_heading: "Plébiscité par les Voyageurs du Monde Entier",
-    testi_lead: "Plus de 1 200 voyageurs d’Europe, d’Asie et des Amériques font confiance à nos chauffeurs locaux honnêtes et transparents.",
-    testi1_text: "“Notre chauffeur était ponctuel à l’aéroport de Colombo avec notre nom. Le tarif correspondait au centime près au devis sans aucun arrêt forcé dans les boutiques à touristes. Le meilleur choix !”",
-    testi2_text: "“Communication en français via WhatsApp très claire et rapide ! Chauffeur ponctuel, van climatisé d’une propreté exemplaire et conseils précieux pour visiter Sigiriya tôt le matin sans foule.”",
-    testi3_text: "“Tarif 100% transparent et sans détours commerciaux ! Notre chauffeur nous a aidés à obtenir nos billets de train Kandy-Ella et son accueil était chaleureux. À recommander vivement.”",
-    testi4_text: "“Service impeccable ! Prise en charge ponctuelle à l’aéroport, véhicule climatisé très propre et prix fixe sans surprise. Un chauffeur très professionnel.”",
+    part3_desc: "Guide local organisant des sorties d’observation des baleines bleues à Mirissa et des safaris 4x4 léopards au parc de Yala.",
+    testi_heading: "L’avis de nos voyageurs",
     concierge_badge: "🌍 6 Langues Prises en Charge",
     concierge_name: "Équipe de Conciergerie Clear Lanka",
     concierge_desc: "Assistance personnalisée via WhatsApp en anglais, tamoul, chinois, français, allemand et russe.",
@@ -892,6 +894,12 @@ const I18N = {
   },
 
   de: {
+    quote_price: "Preis anfragen",
+    quote_tag: "Noch kein Festpreis",
+    quote_via: "Für diese Strecke gibt es noch keinen Festpreis",
+    quote_cta: "Preis über WhatsApp anfragen ↗",
+    quote_tbc: "Wird mit dem Angebot bestätigt",
+    stays_heading: "Unterkünfte",
     announcement_text: "Planen Sie Ihren Sri Lanka Urlaub? Direktes WhatsApp-Angebot innerhalb von 15 Minuten.",
     nav_calculator: "Fahrpreisrechner",
     nav_services: "Leistungen",
@@ -947,7 +955,7 @@ const I18N = {
     calc_meta_dist: "Entfernung",
     perk_tolls: "Sämtliche Autobahnmauten & Benzin inklusive",
     perk_airport: "Flugverfolgung & persönliche Namensschild-Abholung",
-    perk_driver: "Englischsprachiger, lizenzierter Fahrer",
+    perk_driver: "Englischsprachiger, geprüfter Fahrer",
     perk_door: "Bequemer Haus-zu-Haus-Service mit Klimaanlage",
     perk_pay: "Direkte Barzahlung an den Fahrer ohne Überraschungen",
     calc_btn_whatsapp: "Diesen Preis auf WhatsApp sichern ↗",
@@ -959,7 +967,7 @@ const I18N = {
     serv1_desc: "Entspannt ankommen: Ihr Fahrer erwartet Sie mit Namensschild in der Ankunftshalle, Festpreis und Mautgebühren inklusive.",
     serv2_title: "Private Chauffeure & Rundreisen",
     serv2_desc: "Mieten Sie einen Chauffeur für 3, 7 oder 14 Tage. Benzin, Versicherung, Mahlzeiten und Unterkunft des Fahrers sind voll abgedeckt.",
-    serv3_title: "Lizenzierte Reiseleiter",
+    serv3_title: "Lokale Reiseleiter",
     serv3_desc: "Erleben Sie UNESCO-Weltkulturerbestätten, Teeplantagen-Wanderungen und Wildtier-Safaris mit geprüften Guides.",
     serv4_title: "Individuelle Reiseplanung",
     serv4_desc: "Ihre maßgeschneiderte Reiseroute – angepasst an Ihr Reisetempo, persönliche Interessen und Budget.",
@@ -1034,7 +1042,7 @@ const I18N = {
     part_vlabel: "Geprüfter Fahrer",
     part1_role: "Senior Chauffeur-Guide · Landesweit",
     part1_desc: "Pünktliche, gepflegte Fahrzeuge mit zuverlässigen englischsprachigen Fahrern. Garantiert ohne Provisionsstopps.",
-    part2_role: "Lizenzierter Naturführer · Hochland",
+    part2_role: "Lokaler Guide · Hochland",
     part2_desc: "Einheimischer Guide aus Ella für authentische Wanderungen durch Teeplantagen und zu versteckten Wasserfällen.",
     part_avail_btn: "Verfügbarkeit auf WhatsApp prüfen →",
     trust_kicker: "Warum Clear Lanka",
@@ -1085,14 +1093,8 @@ const I18N = {
     fb_btn_estimate: "FAHRPREIS BERECHNEN",
     promise_kicker: "Unser Transparenzversprechen",
     part3_role: "Meeres- & Safari-Spezialist · Mirissa & Yala",
-    part3_desc: "Zertifizierter Naturführer für ethische Blauwal-Beobachtung in Mirissa und Allrad-Leoparden-Safaris im Yala-Nationalpark.",
-    testi_kicker: "Echte Internationale Reisende",
-    testi_heading: "Geschätzt von Reisenden weltweit",
-    testi_lead: "Über 1.200 Gäste aus Europa, Asien und Amerika vertrauen auf unsere ehrlichen und transparenten lokalen Chauffeure.",
-    testi1_text: "“Unser Fahrer stand pünktlich mit Namensschild am Flughafen Colombo. Der Preis stimmte auf die Rupie genau und wir wurden nie in Touristenläden gedrängt. Die beste Entscheidung für Sri Lanka!”",
-    testi2_text: "“Schnelle und klare Kommunikation über WhatsApp! Pünktlicher Fahrer, blitzsauberer klimatisierter Van und wertvolle Insidertipps, um Sigiriya frühmorgens ohne Touristenmassen zu besteigen.”",
-    testi3_text: "“Absolut transparente Preise ohne unerwünschte Zwischenstopps! Unser Fahrer hat uns sogar geholfen, Tickets für den Panoramazug Kandy–Ella zu bekommen. Uneingeschränkt empfehlenswert.”",
-    testi4_text: "“Hervorragender Service! Zuverlässige Abholung am Flughafen Colombo, sauberes Auto mit starker Klimaanlage und Festpreis ohne Überraschungen. Sehr freundlicher Fahrer.”",
+    part3_desc: "Lokaler Guide für ethische Blauwal-Beobachtung in Mirissa und Allrad-Leoparden-Safaris im Yala-Nationalpark.",
+    testi_heading: "Das sagen unsere Gäste",
     concierge_badge: "🌍 6 Sprachen Unterstützt",
     concierge_name: "Clear Lanka Gäste-Concierge-Team",
     concierge_desc: "Schnelle Betreuung via WhatsApp auf Englisch, Tamil, Chinesisch, Französisch, Deutsch und Russisch.",
@@ -1109,6 +1111,12 @@ const I18N = {
   },
 
   ru: {
+    quote_price: "Запросите цену",
+    quote_tag: "Пока нет фиксированной цены",
+    quote_via: "Для этого маршрута пока нет фиксированной цены",
+    quote_cta: "Запросить цену в WhatsApp ↗",
+    quote_tbc: "Уточняется при расчёте",
+    stays_heading: "Где остановиться",
     announcement_text: "Планируете отдых на Шри-Ланке? Прямой расчет в WhatsApp в течение 15 минут.",
     nav_calculator: "Калькулятор цен",
     nav_services: "Услуги",
@@ -1176,7 +1184,7 @@ const I18N = {
     serv1_desc: "Встреча в зоне прилета с табличкой, фиксированная цена и оплаченные скоростные трассы.",
     serv2_title: "Аренда авто с личным водителем",
     serv2_desc: "Машина с водителем на 3, 7 или 14 дней. Топливо, страховка, питание и ночлег водителя полностью включены.",
-    serv3_title: "Лицензированные гиды",
+    serv3_title: "Местные гиды",
     serv3_desc: "Знакомство с наследием ЮНЕСКО, трекинг по чайным холмам, дегустации и сафари с сертифицированными экспертами.",
     serv4_title: "Индивидуальные авторские туры",
     serv4_desc: "Маршрут под ваш темп, дату и бюджет — никакой спешки и душных больших автобусов.",
@@ -1251,7 +1259,7 @@ const I18N = {
     part_vlabel: "Проверенный водитель",
     part1_role: "Старший водитель-гид · По всему острову",
     part1_desc: "Пунктуальные англоговорящие водители на ухоженных авто. Никаких навязанных магазинов.",
-    part2_role: "Лицензированный гид · Горные районы",
+    part2_role: "Местный гид · Горные районы",
     part2_desc: "Коренной житель Эллы: трекинг по чайным тропам, уединенные водопады и история мостов.",
     part_avail_btn: "Узнать график в WhatsApp →",
     trust_kicker: "Почему Clear Lanka",
@@ -1302,14 +1310,8 @@ const I18N = {
     fb_btn_estimate: "РАССЧИТАТЬ СТОИМОСТЬ",
     promise_kicker: "Наша гарантия честности",
     part3_role: "Гид по океану и сафари · Мирисса и Яла",
-    part3_desc: "Лицензированный натуралист: этичное наблюдение за синими китами в Мириссе и джип-сафари 4х4 на леопардов в парке Яла.",
-    testi_kicker: "Отзывы международных путешественников",
-    testi_heading: "Нам доверяют путешественники со всего мира",
-    testi_lead: "Более 1 200 гостей из Европы, Азии и Америки доверили свои поездки нашим честным и надежным водителям.",
-    testi1_text: "“Водитель встретил нас в аэропорту Коломбо с табличкой точно в срок. Цена совпала до последней рупии, без заездов в магазины с комиссией. Отличный сервис!”",
-    testi2_text: "“Отличная и оперативная поддержка в WhatsApp! Пунктуальный водитель, идеальная чистота в микроавтобусе и полезные советы для утреннего посещения Сигирии без очередей.”",
-    testi3_text: "“Честная и фиксированная цена без скрытых условий и навязчивых магазинов! Водитель помог купить билеты на поезд Канди — Элла, очень доброжелательный и аккуратный на дорогах.”",
-    testi4_text: "“Превосходный сервис! Встретили в аэропорту Коломбо точно вовремя, машина чистая с отличным кондиционером. Фиксированная цена без скрытых доплат. Очень дружелюбный водитель.”",
+    part3_desc: "Местный гид: этичное наблюдение за синими китами в Мириссе и джип-сафари 4х4 на леопардов в парке Яла.",
+    testi_heading: "Отзывы наших гостей",
     concierge_badge: "🌍 Поддержка 6 языков",
     concierge_name: "Многоязычная служба поддержки Clear Lanka",
     concierge_desc: "Поддержка в WhatsApp на английском, тамильском, китайском, французском, немецком и русском языках.",
@@ -1366,6 +1368,10 @@ function applyLanguage(lang) {
     btn.classList.toggle('active', btn.dataset.langChoice === lang);
   });
 
+  // Owner Studio text and contact messages depend on the language too
+  applyStudioText();
+  refreshContactLinks();
+
   // Recalculate fare so the text in results matches language
   updateFareCalculation();
   if (typeof window.calcFloatingFare === 'function') {
@@ -1419,108 +1425,43 @@ const CURRENCY_RATES = {
 
 let currentCurrency = 'USD';
 
-// Base pricing in USD for standard Sedan
-const ROUTE_DATA = {
-  // From Colombo Airport (CMB)
-  'cmb-airport': {
-    'galle': { min: 65, max: 85, time: '2 hrs 15 mins', dist: '155 km', via: 'via E01 Southern Expressway' },
-    'mirissa': { min: 75, max: 95, time: '2 hrs 35 mins', dist: '175 km', via: 'via E01 Southern Expressway' },
-    'kandy': { min: 55, max: 70, time: '3 hrs 00 mins', dist: '115 km', via: 'via Central Expressway & A1' },
-    'nuwara-eliya': { min: 75, max: 95, time: '4 hrs 30 mins', dist: '165 km', via: 'via Gampola & Hatton' },
-    'ella': { min: 95, max: 120, time: '5 hrs 00 mins', dist: '215 km', via: 'via E01 & Wellawaya' },
-    'sigiriya': { min: 70, max: 90, time: '3 hrs 30 mins', dist: '150 km', via: 'via Kurunegala & Dambulla' },
-    'yala': { min: 110, max: 135, time: '4 hrs 15 mins', dist: '245 km', via: 'via E01 Expressway' },
-    'trincomalee': { min: 105, max: 130, time: '5 hrs 15 mins', dist: '240 km', via: 'via Habarana & Kantale' },
-    'arugambay': { min: 135, max: 165, time: '6 hrs 30 mins', dist: '320 km', via: 'via Monaragala' },
-    'colombo-city': { min: 25, max: 35, time: '45 mins', dist: '35 km', via: 'via Katunayake Expressway' },
-    'jaffna': { min: 160, max: 195, time: '6 hrs 45 mins', dist: '380 km', via: 'via A9 Highway' }
-  },
-
-  // From Colombo City
-  'colombo-city': {
-    'galle': { min: 55, max: 75, time: '1 hr 55 mins', dist: '125 km', via: 'via E01 Southern Expressway' },
-    'mirissa': { min: 65, max: 85, time: '2 hrs 15 mins', dist: '150 km', via: 'via E01 Southern Expressway' },
-    'kandy': { min: 50, max: 68, time: '3 hrs 15 mins', dist: '120 km', via: 'via A1 Highway' },
-    'nuwara-eliya': { min: 75, max: 95, time: '4 hrs 45 mins', dist: '170 km', via: 'via Avissawella & Hatton' },
-    'ella': { min: 95, max: 120, time: '5 hrs 15 mins', dist: '220 km', via: 'via E01 Expressway' },
-    'sigiriya': { min: 75, max: 95, time: '4 hrs 00 mins', dist: '175 km', via: 'via Kurunegala' },
-    'yala': { min: 105, max: 130, time: '4 hrs 30 mins', dist: '260 km', via: 'via E01 Expressway' },
-    'cmb-airport': { min: 25, max: 35, time: '45 mins', dist: '35 km', via: 'via Katunayake Expressway' },
-    'jaffna': { min: 165, max: 200, time: '7 hrs 15 mins', dist: '395 km', via: 'via A9 Highway' }
-  },
-
-  // From Negombo
-  'negombo': {
-    'galle': { min: 68, max: 88, time: '2 hrs 25 mins', dist: '165 km', via: 'via Expressway' },
-    'mirissa': { min: 78, max: 98, time: '2 hrs 45 mins', dist: '185 km', via: 'via Expressway' },
-    'kandy': { min: 55, max: 70, time: '3 hrs 00 mins', dist: '110 km', via: 'via Giriulla' },
-    'sigiriya': { min: 70, max: 90, time: '3 hrs 20 mins', dist: '145 km', via: 'via Kurunegala' },
-    'ella': { min: 98, max: 125, time: '5 hrs 15 mins', dist: '225 km', via: 'via Expressway' },
-    'cmb-airport': { min: 15, max: 20, time: '20 mins', dist: '12 km', via: 'via Airport Road' }
-  },
-
-  // From Kandy
-  'kandy': {
-    'nuwara-eliya': { min: 45, max: 60, time: '2 hrs 30 mins', dist: '75 km', via: 'via Ramboda Falls scenic pass' },
-    'ella': { min: 65, max: 85, time: '4 hrs 15 mins', dist: '140 km', via: 'via Nuwara Eliya & Welimada' },
-    'sigiriya': { min: 45, max: 60, time: '2 hrs 15 mins', dist: '90 km', via: 'via Matale & Dambulla' },
-    'galle': { min: 85, max: 110, time: '4 hrs 30 mins', dist: '220 km', via: 'via Central Highway' },
-    'cmb-airport': { min: 55, max: 70, time: '3 hrs 00 mins', dist: '115 km', via: 'via Central Expressway' },
-    'colombo-city': { min: 50, max: 68, time: '3 hrs 15 mins', dist: '120 km', via: 'via A1 Highway' },
-    'trincomalee': { min: 75, max: 95, time: '4 hrs 00 mins', dist: '180 km', via: 'via Dambulla & Habarana' },
-    'yala': { min: 95, max: 120, time: '5 hrs 00 mins', dist: '210 km', via: 'via Mahiyanganaya' }
-  },
-
-  // From Galle
-  'galle': {
-    'mirissa': { min: 20, max: 28, time: '40 mins', dist: '32 km', via: 'via Coastal Matara Road' },
-    'ella': { min: 75, max: 95, time: '3 hrs 30 mins', dist: '180 km', via: 'via Southern Highway & Wellawaya' },
-    'yala': { min: 65, max: 85, time: '2 hrs 45 mins', dist: '150 km', via: 'via E01 Southern Expressway' },
-    'cmb-airport': { min: 65, max: 85, time: '2 hrs 15 mins', dist: '155 km', via: 'via E01 Southern Expressway' },
-    'colombo-city': { min: 55, max: 75, time: '1 hr 55 mins', dist: '125 km', via: 'via E01 Southern Expressway' },
-    'kandy': { min: 85, max: 110, time: '4 hrs 30 mins', dist: '220 km', via: 'via Expressway' }
-  },
-
-  // From Mirissa
-  'mirissa': {
-    'ella': { min: 70, max: 90, time: '3 hrs 15 mins', dist: '160 km', via: 'via Wellawaya' },
-    'yala': { min: 55, max: 75, time: '2 hrs 15 mins', dist: '125 km', via: 'via Expressway & Hambantota' },
-    'cmb-airport': { min: 75, max: 95, time: '2 hrs 35 mins', dist: '175 km', via: 'via E01 Southern Expressway' },
-    'colombo-city': { min: 65, max: 85, time: '2 hrs 15 mins', dist: '150 km', via: 'via E01 Southern Expressway' }
-  },
-
-  // From Ella
-  'ella': {
-    'yala': { min: 55, max: 70, time: '2 hrs 15 mins', dist: '105 km', via: 'via Wellawaya & Thanamalwila' },
-    'kandy': { min: 65, max: 85, time: '4 hrs 15 mins', dist: '140 km', via: 'via Nuwara Eliya' },
-    'nuwara-eliya': { min: 38, max: 50, time: '1 hr 45 mins', dist: '55 km', via: 'via Welimada Pass' },
-    'galle': { min: 75, max: 95, time: '3 hrs 30 mins', dist: '180 km', via: 'via Southern Highway' },
-    'cmb-airport': { min: 95, max: 120, time: '5 hrs 00 mins', dist: '215 km', via: 'via Expressway' }
-  },
-
-  // From Sigiriya
-  'sigiriya': {
-    'kandy': { min: 45, max: 60, time: '2 hrs 15 mins', dist: '90 km', via: 'via Dambulla & Matale' },
-    'trincomalee': { min: 50, max: 65, time: '2 hrs 00 mins', dist: '100 km', via: 'via Habarana & Kantale' },
-    'nuwara-eliya': { min: 75, max: 95, time: '4 hrs 30 mins', dist: '165 km', via: 'via Kandy' },
-    'cmb-airport': { min: 70, max: 90, time: '3 hrs 30 mins', dist: '150 km', via: 'via Kurunegala' },
-    'galle': { min: 110, max: 135, time: '5 hrs 15 mins', dist: '280 km', via: 'via Expressway' }
-  },
-
-  // From Jaffna
-  'jaffna': {
-    'cmb-airport': { min: 160, max: 195, time: '6 hrs 45 mins', dist: '380 km', via: 'via A9 Highway' },
-    'colombo-city': { min: 165, max: 200, time: '7 hrs 15 mins', dist: '395 km', via: 'via A9 Highway' },
-    'kandy': { min: 135, max: 165, time: '6 hrs 00 mins', dist: '320 km', via: 'via Dambulla & A9' }
-  }
-};
-
+// ROUTE_DATA comes from routes.js, which Owner Studio also loads.
 const VEHICLE_FACTORS = {
   sedan: { factor: 1.0, name: 'AC Sedan / Saloon (1–3 Pax)' },
   van: { factor: 1.35, name: 'KDH High-Roof Van (4–7 Pax)' },
   suv: { factor: 1.60, name: 'Premium SUV / Hiace (VIP)' },
   tuktuk: { factor: 0.60, name: 'Scenic Tuk-Tuk (1–2 Pax)' }
 };
+
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key];
+}
+
+// Returns null when we have no real fare. Never guess one: the page then asks for a quote.
+function findRoute(from, to) {
+  if (from === to) return null;
+  const builtIn = ROUTE_DATA[from]?.[to] || ROUTE_DATA[to]?.[from] || null;
+  const saved = studioContent.fares?.[`${from}|${to}`] || studioContent.fares?.[`${to}|${from}`];
+  const min = Number(saved?.min);
+  const max = Number(saved?.max);
+  if (min > 0 && max >= min) return { ...(builtIn || {}), min, max };
+  return builtIn;
+}
+
+function describeFare(from, to, vehicleInfo, currency) {
+  const route = findRoute(from, to);
+  const tbc = t('quote_tbc');
+  if (!route) return { quoted: false, price: t('quote_price'), via: t('quote_via'), time: tbc, dist: tbc };
+  const low = formatCurrency(Math.round(route.min * vehicleInfo.factor), currency);
+  const high = formatCurrency(Math.round(route.max * vehicleInfo.factor), currency);
+  return { quoted: true, price: `${low} – ${high}`, via: route.via || '', time: route.time || tbc, dist: route.dist || tbc };
+}
+
+// The hero card always names Airport → Galle, so it always shows that fare.
+function updateHeroPrice() {
+  const el = document.querySelector('#glass-price-val');
+  if (el) el.textContent = describeFare('cmb-airport', 'galle', VEHICLE_FACTORS.sedan, currentCurrency).price;
+}
 
 function formatCurrency(amountUSD, currency) {
   const c = CURRENCY_RATES[currency] || CURRENCY_RATES.USD;
@@ -1562,26 +1503,8 @@ function updateFareCalculation() {
   const vehicleKey = selectedVehicleEl ? selectedVehicleEl.value : 'sedan';
   const vehicleInfo = VEHICLE_FACTORS[vehicleKey] || VEHICLE_FACTORS.sedan;
 
-  // Lookup in matrix
-  let route = (ROUTE_DATA[pickupVal] && ROUTE_DATA[pickupVal][dropoffVal]) ||
-              (ROUTE_DATA[dropoffVal] && ROUTE_DATA[dropoffVal][pickupVal]);
-
-  // Fallback if combination not directly defined
-  if (!route) {
-    if (pickupVal === dropoffVal) {
-      route = { min: 15, max: 25, time: '20–30 mins', dist: '15 km', via: 'Local city transfer' };
-    } else {
-      route = { min: 80, max: 105, time: '4 hrs 00 mins', dist: '180 km', via: 'Scenic cross-island route' };
-    }
-  }
-
-  const minFare = Math.round(route.min * vehicleInfo.factor);
-  const maxFare = Math.round(route.max * vehicleInfo.factor);
-
-  // Format strings
-  const formattedMin = formatCurrency(minFare, currentCurrency);
-  const formattedMax = formatCurrency(maxFare, currentCurrency);
-  const priceStr = `${formattedMin} – ${formattedMax}`;
+  const fare = describeFare(pickupVal, dropoffVal, vehicleInfo, currentCurrency);
+  const priceStr = fare.price;
 
   // Update UI Elements
   const routeNameEl = document.querySelector('#result-route-name');
@@ -1593,11 +1516,21 @@ function updateFareCalculation() {
   const waBtnEl = document.querySelector('#calc-whatsapp-btn');
 
   if (routeNameEl) routeNameEl.textContent = `${pickupText} → ${dropoffText}`;
-  if (viaRouteEl) viaRouteEl.textContent = route.via;
+  if (viaRouteEl) viaRouteEl.textContent = fare.via;
   if (priceRangeEl) priceRangeEl.textContent = priceStr;
-  if (currencySubEl) currencySubEl.textContent = `${currentCurrency} · Total Vehicle Price`;
-  if (estTimeEl) estTimeEl.textContent = `~${route.time}`;
-  if (estDistEl) estDistEl.textContent = route.dist;
+  if (currencySubEl) {
+    currencySubEl.hidden = !fare.quoted;
+    currencySubEl.textContent = `${currentCurrency} · Total Vehicle Price`;
+  }
+  if (estTimeEl) estTimeEl.textContent = fare.quoted ? `~${fare.time}` : fare.time;
+  if (estDistEl) estDistEl.textContent = fare.dist;
+
+  const panel = document.querySelector('.calc-results-panel');
+  if (panel) panel.classList.toggle('needs-quote', !fare.quoted);
+  const tagEl = document.querySelector('.calc-results-panel [data-i18n="calc_res_verified"]');
+  if (tagEl) tagEl.textContent = t(fare.quoted ? 'calc_res_verified' : 'quote_tag');
+  const ctaEl = document.querySelector('#calc-whatsapp-btn span');
+  if (ctaEl) ctaEl.textContent = t(fare.quoted ? 'calc_btn_whatsapp' : 'quote_cta');
 
   // Pre-filled WhatsApp button URL
   if (waBtnEl) {
@@ -1605,11 +1538,7 @@ function updateFareCalculation() {
     waBtnEl.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
   }
 
-  // Update Floating Hero card as well if Airport to Galle
-  const heroPriceEl = document.querySelector('#glass-price-val') || document.querySelector('#hero-card-price');
-  if (heroPriceEl && (pickupVal === 'cmb-airport' || pickupVal === 'galle')) {
-    heroPriceEl.textContent = priceStr;
-  }
+  updateHeroPrice();
 }
 
 // Attach event listeners to calculator inputs
@@ -1716,22 +1645,8 @@ function initFloatingFareBar() {
     const curr = currencyEl ? currencyEl.value : currentCurrency;
     const vehInfo = VEHICLE_FACTORS[selectedVeh] || VEHICLE_FACTORS.sedan;
 
-    let route = (ROUTE_DATA[pVal] && ROUTE_DATA[pVal][dVal]) ||
-                (ROUTE_DATA[dVal] && ROUTE_DATA[dVal][pVal]);
-
-    if (!route) {
-      if (pVal === dVal) {
-        route = { min: 15, max: 25, time: '20–30 mins', dist: '15 km', via: 'Local city transfer' };
-      } else {
-        route = { min: 80, max: 105, time: '4 hrs 00 mins', dist: '180 km', via: 'Scenic route across island' };
-      }
-    }
-
-    const minFare = Math.round(route.min * vehInfo.factor);
-    const maxFare = Math.round(route.max * vehInfo.factor);
-    const formattedMin = formatCurrency(minFare, curr);
-    const formattedMax = formatCurrency(maxFare, curr);
-    const priceRange = `${formattedMin} – ${formattedMax}`;
+    const fare = describeFare(pVal, dVal, vehInfo, curr);
+    const priceRange = fare.price;
 
     const resRoute = document.querySelector('#fb-res-route');
     const resTime = document.querySelector('#fb-res-time');
@@ -1742,22 +1657,19 @@ function initFloatingFareBar() {
     const waBtn = document.querySelector('#fb-whatsapp-book-btn');
 
     if (resRoute) resRoute.textContent = `${pText} → ${dText}`;
-    if (resTime) resTime.textContent = `⏱ ${route.time}`;
-    if (resDist) resDist.textContent = `🛣 ${route.dist}`;
-    if (resVia) resVia.textContent = `⚡ ${route.via}`;
+    if (resTime) resTime.textContent = `⏱ ${fare.time}`;
+    if (resDist) resDist.textContent = `🛣 ${fare.dist}`;
+    if (resVia) resVia.textContent = `⚡ ${fare.via}`;
     if (resCurr) resCurr.textContent = curr;
     if (resPrice) resPrice.textContent = priceRange;
 
-    // Update Floating Hero route card price if Airport to Galle
-    const heroPriceEl = document.querySelector('#glass-price-val') || document.querySelector('#hero-card-price');
-    if (heroPriceEl && (pVal === 'cmb-airport' || pVal === 'galle')) {
-      heroPriceEl.textContent = priceRange;
-    }
+    if (resultCard) resultCard.classList.toggle('needs-quote', !fare.quoted);
+    if (waBtn) waBtn.textContent = fare.quoted ? 'Book via WhatsApp →' : t('quote_cta');
 
     // Build localized WhatsApp message
     if (waBtn) {
       const dtText = datetimeEl && datetimeEl.value ? `\n📅 Date & Time: ${datetimeEl.value}` : '';
-      const waMsg = `Hello Clear Lanka Travel! I would like to book a ride from the floating fare estimator:${dtText}\n📍 Pickup: ${pText}\n🏁 Drop-off: ${dText}\n🚗 Vehicle: ${vehInfo.name}\n💵 Estimated Fare: ${priceRange} (${curr})\nPlease confirm availability and driver assignment.`;
+      const waMsg = `Hello Clear Lanka Travel! I would like to book a ride from the floating fare estimator:${dtText}\n📍 Pickup: ${pText}\n🏁 Drop-off: ${dText}\n🚗 Vehicle: ${vehInfo.name}\n💵 Estimated Fare: ${priceRange}${fare.quoted ? ` (${curr})` : ''}\nPlease confirm availability and driver assignment.`;
       waBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
     }
 
@@ -2018,9 +1930,10 @@ function refreshContactLinks() {
     if (currentLang === 'de') defaultText = 'Hallo Clear Lanka Travel, ich benötige Unterstützung bei der Planung meiner Sri Lanka Reise.';
     if (currentLang === 'ru') defaultText = 'Здравствуйте, Clear Lanka Travel! Хочу проконсультироваться по поводу поездки на Шри-Ланку.';
 
-    if (!link.href || link.href.includes('94770000000')) {
-      link.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(defaultText)}`;
-    }
+    // Keep link-specific messages (a tour or a driver); translate only the general one.
+    const ownText = link.href && !link.dataset.waGeneral ? new URL(link.href).searchParams.get('text') : null;
+    if (!ownText) link.dataset.waGeneral = 'true';
+    link.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(ownText || defaultText)}`;
   });
   document.querySelectorAll('[data-phone]').forEach(node => node.textContent = CONFIG.displayPhone);
   document.querySelectorAll('[data-email]').forEach(link => link.href = `mailto:${CONFIG.email}`);
@@ -2029,54 +1942,6 @@ function refreshContactLinks() {
 
 const yearEl = document.querySelector('#year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-/* ==========================================================================
-   Testimonial Carousel with Avatar Photos
-   ========================================================================== */
-const testimonials = [
-  {
-    quote: 'Our driver was exactly where promised at Colombo Airport holding our name board. The price matched the quote to the dollar, and we felt looked after without ever being pressured into tourist shops. Best decision we made for Sri Lanka!',
-    photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80',
-    initials: 'AM',
-    name: 'Anna & Marc',
-    trip: 'Germany · 12-day trip across Sri Lanka'
-  },
-  {
-    quote: 'The price check on WhatsApp saved us from paying $120 for an airport taxi that should have cost $70. The advice was quick, warm, and genuinely useful—not pushy at all.',
-    photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80',
-    initials: 'JT',
-    name: 'Jamie T.',
-    trip: 'United Kingdom · Solo traveller'
-  },
-  {
-    quote: 'Our guide in Ella was wonderful with our children and adjusted the hiking pace when rain arrived. That kind of local care made the whole trip memorable.',
-    photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80',
-    initials: 'SR',
-    name: 'Sofia & Family',
-    trip: 'Spain · Family holiday'
-  }
-];
-
-document.querySelectorAll('.dots button').forEach((button, index) => {
-  button.addEventListener('click', () => {
-    const item = testimonials[index];
-    const bq = document.querySelector('.testimonial-wrap blockquote');
-    const avatarImg = document.querySelector('.guest-avatar-img');
-    const ini = document.querySelector('.guest-avatar-fallback');
-    const name = document.querySelector('.guest b');
-    const trip = document.querySelector('.guest small');
-    const dotsWrap = document.querySelector('.dots');
-
-    if (bq) bq.textContent = item.quote;
-    if (avatarImg) avatarImg.src = item.photo;
-    if (ini) ini.textContent = item.initials;
-    if (name) name.textContent = item.name;
-    if (trip) trip.textContent = item.trip;
-
-    document.querySelectorAll('.dots button').forEach((dot, i) => dot.classList.toggle('active', i === index));
-    if (dotsWrap) dotsWrap.setAttribute('aria-label', `Testimonial ${index + 1} of ${testimonials.length}`);
-  });
-});
 
 /* ==========================================================================
    Hero Visual Photo Showcase Switcher
@@ -2137,229 +2002,243 @@ if ('IntersectionObserver' in window) {
 }
 
 /* ==========================================================================
-   Supabase CMS Integration (Backward Compatible)
+   Owner Studio content (Supabase)
+   admin.js writes site_settings.content as a flat object, and one site_items row
+   per service, tour, stay, place, partner, guide and testimonial.
    ========================================================================== */
 const cmsCfg = window.CLEAR_LANKA_SUPABASE;
-const cmsClient = window.supabase?.createClient ? window.supabase.createClient(cmsCfg?.url, cmsCfg?.anonKey) : null;
+const cmsClient = window.supabase?.createClient && cmsCfg?.url && cmsCfg?.anonKey
+  ? window.supabase.createClient(cmsCfg.url, cmsCfg.anonKey)
+  : null;
 
-async function loadPublishedCms() {
-  let content = null;
-
-  // 1. Read from Local Admin Storage
-  try {
-    const localRaw = localStorage.getItem('clearLankaAdminContent');
-    if (localRaw) {
-      content = JSON.parse(localRaw);
-    }
-  } catch (e) {
-    console.warn('[CMS] Local parse error:', e);
-  }
-
-  // 2. Fetch from Supabase if connected
-  if (cmsClient) {
-    try {
-      const { data: remote } = await cmsClient.from('site_settings').select('content').eq('id', 'main').maybeSingle();
-      if (remote?.content) {
-        content = { ...(content || {}), ...remote.content };
-      }
-    } catch (err) {
-      console.warn('[CMS] Remote fetch skipped:', err);
-    }
-  }
-
-  if (!content) return;
-
-  // --- Apply Announcement Bar ---
-  if (content.announcement) {
-    const annBar = document.querySelector('.top-announcement-bar');
-    if (annBar) {
-      if (content.announcement.enabled === false) {
-        annBar.style.display = 'none';
-      } else {
-        annBar.style.display = '';
-        const annTextEl = annBar.querySelector('[data-i18n="announcement_text"]');
-        if (annTextEl && content.announcement.text) {
-          annTextEl.textContent = content.announcement.text;
-        }
-      }
-    }
-  }
-
-  // --- Apply Hero Section ---
-  if (content.hero) {
-    if (content.hero.heroEyebrow) {
-      const el = document.querySelector('.eyebrow span:last-child');
-      if (el) el.textContent = ` ${content.hero.heroEyebrow}`;
-    }
-    if (content.hero.heroTitle) {
-      const h1 = document.querySelector('.hero h1');
-      if (h1) h1.innerHTML = content.hero.heroTitle;
-    }
-    if (content.hero.heroLead) {
-      const lead = document.querySelector('.hero-lead');
-      if (lead) lead.textContent = content.hero.heroLead;
-    }
-    if (content.hero.heroBtnCalc) {
-      const btn = document.querySelector('.hero-actions a[href="#calculator"]');
-      if (btn) btn.innerHTML = `${safeText(content.hero.heroBtnCalc)}`;
-    }
-    if (content.hero.heroBtnWa) {
-      const btn = document.querySelector('.hero-actions a[data-whatsapp]');
-      if (btn) btn.innerHTML = `${safeText(content.hero.heroBtnWa)}`;
-    }
-  }
-
-  // --- Apply Contact & Helplines ---
-  const contactData = content.contact || content;
-  if (contactData.whatsappNumber || contactData.displayPhone || contactData.email) {
-    Object.assign(CONFIG, {
-      whatsappNumber: contactData.whatsappNumber || CONFIG.whatsappNumber,
-      displayPhone: contactData.displayPhone || CONFIG.displayPhone,
-      email: contactData.email || CONFIG.email
-    });
-    refreshContactLinks();
-  }
-
-  // --- Apply Routes to Live Taxi Fare Matrix ---
-  if (Array.isArray(content.routes) && content.routes.length) {
-    content.routes.forEach(r => {
-      const toKey = r.to.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-      if (!ROUTE_DATA['cmb-airport']) ROUTE_DATA['cmb-airport'] = {};
-      ROUTE_DATA['cmb-airport'][toKey] = {
-        min: r.min,
-        max: r.max,
-        time: r.time || '2 hrs',
-        dist: r.dist || '150 km',
-        via: r.via || 'via Expressway'
-      };
-    });
-    updateFareCalculation();
-  }
-
-  // --- Apply Destinations ---
-  if (Array.isArray(content.destinations) && content.destinations.length) {
-    const grid = document.querySelector('.destination-grid');
-    if (grid) {
-      const visibleDests = content.destinations.filter(d => d.published !== false);
-      if (visibleDests.length) {
-        grid.innerHTML = visibleDests.map(d => `
-          <article class="destination-card reveal visible">
-            <div class="dest-img-wrap">
-              <img src="${safeText(d.image_url || 'images/mirissa-beach.jpg')}" alt="${safeText(d.title)}" loading="lazy" />
-              <span class="dest-region">${safeText(d.category || 'Sri Lanka')}</span>
-            </div>
-            <div class="dest-info">
-              <h3>${safeText(d.title)}</h3>
-              <p class="dest-desc">${safeText(d.description)}</p>
-              <div class="dest-meta">
-                <span>⏱ <b>${safeText(d.subtitle || 'Scenic spot')}</b></span>
-                <span>✨ <b>Highlights:</b> ${safeText(d.highlights || 'Must see')}</span>
-              </div>
-              <a href="#calculator" class="dest-link">Check taxi fare →</a>
-            </div>
-          </article>
-        `).join('');
-      }
-    }
-  }
-
-  // --- Apply Curated Itineraries ---
-  if (Array.isArray(content.itineraries) && content.itineraries.length) {
-    const grid = document.querySelector('.itinerary-grid');
-    if (grid) {
-      const visibleItins = content.itineraries.filter(i => i.published !== false);
-      if (visibleItins.length) {
-        grid.innerHTML = visibleItins.map(i => `
-          <article class="itinerary-card reveal visible" data-category="${safeText(i.category || 'culture')}">
-            <div class="itinerary-image-wrap">
-              <img src="${safeText(i.image_url || 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=800&q=80')}" alt="${safeText(i.title)}" loading="lazy" />
-              <span class="itinerary-badge badge-popular">${safeText(i.badge || 'Curated')}</span>
-              <span class="itinerary-duration">${safeText(i.duration)}</span>
-            </div>
-            <div class="itinerary-body">
-              <span class="itinerary-type">${safeText(i.category || 'Tour Package')}</span>
-              <h3>${safeText(i.title)}</h3>
-              <p class="itinerary-stops"><b>Route:</b> ${safeText(i.route)}</p>
-              <ul class="itinerary-highlights">
-                ${(i.highlights || '').split('\n').filter(Boolean).map(h => `<li><span>•</span> ${safeText(h.replace(/^[•\-\*]\s*/, ''))}</li>`).join('')}
-              </ul>
-              <div class="itinerary-footer">
-                <div class="itinerary-price">
-                  <small>Private Chauffeur & Vehicle from</small>
-                  <b>${safeText(i.price)} <span class="price-unit">/ car</span></b>
-                </div>
-                <a class="button button-small button-coral" data-whatsapp href="https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Hello, I would like to customize the tour: ' + i.title)}" target="_blank" rel="noopener">
-                  <span>Customize ↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-        `).join('');
-      }
-    }
-  }
-
-  // --- Apply Chauffeur Partners ---
-  if (Array.isArray(content.partners) && content.partners.length) {
-    const grid = document.querySelector('.partner-grid');
-    if (grid) {
-      const visiblePartners = content.partners.filter(p => p.published !== false);
-      if (visiblePartners.length) {
-        grid.innerHTML = visiblePartners.map(p => `
-          <article class="partner-card reveal visible">
-            <div class="partner-image photo-partner">
-              <img src="https://images.unsplash.com/photo-1563911302283-d2bc129e7570?auto=format&fit=crop&w=800&q=80" alt="${safeText(p.name)}" loading="lazy" />
-              <span class="verified-label">${safeText(p.badge || 'Verified Driver Pick')}</span>
-              <span class="rating">${safeText(p.rating || '★ 4.9')}</span>
-            </div>
-            <div class="partner-info">
-              <small>${safeText(p.base || 'Islandwide')}</small>
-              <h3>${safeText(p.name)}</h3>
-              <p>Fleet: ${safeText(p.vehicle)}. License: <code>${safeText(p.license)}</code>. Languages: ${safeText(p.languages)}.</p>
-              <div>
-                <span>✓ SLTDA licensed and verified</span>
-                <span>✓ Air-conditioned vehicle inspected</span>
-                <span>✓ Transparent fixed pricing</span>
-              </div>
-              <a data-whatsapp href="https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Hi, I am interested in booking driver: ' + p.name)}" target="_blank" rel="noopener">
-                <span>Check Availability →</span>
-              </a>
-            </div>
-          </article>
-        `).join('');
-      }
-    }
-  }
-
-  // --- Apply Section Visibility ---
-  if (content.layout?.sectionVisibility) {
-    const secMap = {
-      calculator: '#calculator',
-      itineraries: '#itineraries',
-      destinations: '#destinations',
-      safety: '#safety',
-      partners: '#partners',
-      testimonials: '.testimonials'
-    };
-    Object.entries(secMap).forEach(([key, sel]) => {
-      const el = document.querySelector(sel);
-      if (el && content.layout.sectionVisibility[key] === false) {
-        el.style.display = 'none';
-      } else if (el) {
-        el.style.display = '';
-      }
-    });
-  }
+function studioText(key) {
+  const value = typeof studioContent[key] === 'string' ? studioContent[key].trim() : '';
+  return value && value !== STUDIO_TEXT_DEFAULTS[key] ? value : '';
 }
 
-function safeText(value = '') {
-  return String(value).replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
+// Owner text is written in English, so the other languages keep their translations.
+function applyStudioText() {
+  const isEnglish = currentLang === 'en';
+  const title = document.querySelector('.hero-editorial-title');
+  const customTitle = document.querySelector('#hero-custom-title');
+  const headline = isEnglish ? studioText('heroTitle') : '';
+  if (title && customTitle) {
+    title.classList.toggle('has-custom-title', Boolean(headline));
+    customTitle.textContent = headline;
+  }
+  [['#hero-custom-eyebrow', 'heroEyebrow'], ['#hero-custom-lead', 'heroLead']].forEach(([selector, key]) => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    const text = isEnglish ? studioText(key) : '';
+    el.textContent = text;
+    el.hidden = !text;
+  });
+}
+
+function applyStudioContact() {
+  const custom = (key) => {
+    const value = String(studioContent[key] || '').trim();
+    return value && value !== PLACEHOLDER_CONTACT[key] ? value : '';
+  };
+  const whatsapp = custom('whatsappNumber').replace(/\D/g, '');
+  if (whatsapp) CONFIG.whatsappNumber = whatsapp;
+  if (custom('displayPhone')) CONFIG.displayPhone = custom('displayPhone');
+  if (custom('email')) CONFIG.email = custom('email');
+  refreshContactLinks();
+}
+
+// Studio section key → homepage section, in the order the page ships with.
+const STUDIO_SECTIONS = {
+  'price-guide': '#calculator',
+  services: '#services',
+  tours: '#itineraries',
+  discover: '#destinations',
+  safety: '#safety',
+  partners: '#partners',
+  reviews: '#reviews'
+};
+
+function applyStudioLayout() {
+  const root = document.documentElement;
+  root.dataset.theme = ['ocean', 'sunset'].includes(studioContent.theme) ? studioContent.theme : 'island';
+  root.dataset.cardLayout = ['compact', 'list'].includes(studioContent.cardLayout) ? studioContent.cardLayout : 'grid';
+
+  const keys = Object.keys(STUDIO_SECTIONS);
+  const saved = Array.isArray(studioContent.sectionOrder) ? studioContent.sectionOrder : [];
+  // Orders saved before tours and reviews were listed never matched the page, so skip them.
+  if (keys.every(key => saved.includes(key))) {
+    const slots = keys.map(key => document.querySelector(STUDIO_SECTIONS[key])).map(section => {
+      const slot = document.createComment('section');
+      section.replaceWith(slot);
+      return { slot, section };
+    });
+    const ordered = saved.filter((key, index) => keys.includes(key) && saved.indexOf(key) === index);
+    slots.forEach(({ slot }, index) => {
+      slot.replaceWith(slots[keys.indexOf(ordered[index])].section);
+    });
+  }
+
+  keys.forEach(key => {
+    const selector = STUDIO_SECTIONS[key];
+    const hidden = studioContent.sectionVisibility?.[key] === false;
+    const section = document.querySelector(selector);
+    if (section) section.hidden = hidden;
+    document.querySelectorAll(`a[href="${selector}"]`).forEach(link => { link.hidden = hidden; });
+  });
+}
+
+function safeImage(url) {
+  const value = String(url || '').trim();
+  return /^(https?:\/\/|images\/)/i.test(value) ? value : '';
+}
+
+function studioImage(item) {
+  const src = safeImage(item.image_url);
+  return src ? `<img src="${safeText(src)}" alt="${safeText(item.image_alt || item.title)}" loading="lazy" />` : '';
+}
+
+function studioAskLink(item, label, className = '') {
+  const text = encodeURIComponent(`Hello Clear Lanka Travel, I am interested in: ${item.title}`);
+  return `<a class="${className}" data-whatsapp href="https://wa.me/${CONFIG.whatsappNumber}?text=${text}" target="_blank" rel="noopener"><span>${label}</span></a>`;
+}
+
+const STUDIO_CARDS = {
+  service: {
+    grid: '#services .service-grid',
+    html: item => `
+      <article class="service-card">
+        ${studioImage(item) ? `<div class="service-card-img-wrap">${studioImage(item)}<div class="service-img-overlay"></div></div>` : ''}
+        <h3>${safeText(item.title)}</h3>
+        ${item.subtitle ? `<small class="studio-subtitle">${safeText(item.subtitle)}</small>` : ''}
+        <p>${safeText(item.description)}</p>
+        ${item.price_label ? `<b class="studio-price">${safeText(item.price_label)}</b>` : ''}
+        ${studioAskLink(item, 'Ask on WhatsApp →')}
+      </article>`
+  },
+  package: {
+    grid: '#itineraries .itinerary-grid',
+    html: item => `
+      <article class="itinerary-card" data-category="">
+        ${studioImage(item) ? `<div class="itinerary-image-wrap">${studioImage(item)}
+          ${item.badge ? `<span class="itinerary-badge badge-popular">${safeText(item.badge)}</span>` : ''}</div>` : ''}
+        <div class="itinerary-body">
+          ${item.subtitle ? `<span class="itinerary-type">${safeText(item.subtitle)}</span>` : ''}
+          <h3>${safeText(item.title)}</h3>
+          ${item.location ? `<p class="itinerary-stops">${safeText(item.location)}</p>` : ''}
+          <p>${safeText(item.description)}</p>
+          <div class="itinerary-footer">
+            <div class="itinerary-price"><b>${safeText(item.price_label)}</b></div>
+            ${studioAskLink(item, 'Customize ↗', 'button button-small button-coral')}
+          </div>
+        </div>
+      </article>`
+  },
+  place: { grid: '#destinations .destination-grid', html: destinationCard },
+  hotel: { grid: '#stays-grid', html: destinationCard },
+  partner: {
+    grid: '#partners .partner-grid',
+    html: item => `
+      <article class="partner-card">
+        ${studioImage(item) ? `<div class="partner-image photo-partner">${studioImage(item)}
+          ${item.badge ? `<span class="verified-label">${safeText(item.badge)}</span>` : ''}</div>` : ''}
+        <div class="partner-info">
+          <small>${safeText([!studioImage(item) && item.badge, item.subtitle, item.location].filter(Boolean).join(' · '))}</small>
+          <h3>${safeText(item.title)}</h3>
+          <p>${safeText(item.description)}</p>
+          ${item.price_label ? `<b class="studio-price">${safeText(item.price_label)}</b>` : ''}
+          ${studioAskLink(item, 'Check availability →')}
+        </div>
+      </article>`
+  },
+  guide: {
+    grid: '#safety .safety-accordion',
+    html: item => `
+      <details class="accordion-item">
+        <summary>
+          <span class="acc-badge info">${safeText(item.badge || 'Advice')}</span>
+          <strong>${safeText(item.title)}</strong>
+          <span class="acc-chevron">▾</span>
+        </summary>
+        <div class="acc-content">
+          ${item.subtitle ? `<p><b>${safeText(item.subtitle)}</b></p>` : ''}
+          <p>${safeText(item.description)}</p>
+        </div>
+      </details>`
+  },
+  testimonial: {
+    grid: '#reviews .international-reviews-grid',
+    html: item => `
+      <article class="review-card">
+        <div>
+          <div class="review-header">
+            ${studioImage(item) ? `<div class="review-avatar">${studioImage(item)}</div>` : ''}
+            <div class="review-author-meta"><strong>${safeText(item.title)}</strong><small>${safeText(item.subtitle || item.location)}</small></div>
+          </div>
+          <p class="review-quote">“${safeText(item.description)}”</p>
+        </div>
+        ${item.badge ? `<span class="review-tag">${safeText(item.badge)}</span>` : ''}
+      </article>`
+  }
+};
+
+function destinationCard(item) {
+  return `
+    <article class="destination-card">
+      ${studioImage(item) ? `<div class="dest-img-wrap">${studioImage(item)}
+        ${item.location ? `<span class="dest-region">${safeText(item.location)}</span>` : ''}</div>` : ''}
+      <div class="dest-info">
+        <h3>${safeText(item.title)}</h3>
+        ${item.subtitle ? `<small class="studio-subtitle">${safeText(item.subtitle)}</small>` : ''}
+        <p class="dest-desc">${safeText(item.description)}</p>
+        <div class="dest-meta">${[item.badge, item.price_label].filter(Boolean).map(v => `<span>${safeText(v)}</span>`).join('')}</div>
+        ${studioAskLink(item, 'Ask on WhatsApp →', 'dest-link')}
+      </div>
+    </article>`;
+}
+
+function applyStudioItems(items) {
+  Object.entries(STUDIO_CARDS).forEach(([type, card]) => {
+    const grid = document.querySelector(card.grid);
+    if (!grid) return;
+    // updated_by is empty only on the starter rows the database setup adds. They repeat
+    // cards already on the page, so they appear once the owner has edited them.
+    const rows = items.filter(item => item.type === type && item.is_published && item.updated_by);
+    if (studioContent.hideStarterCards?.[type] === true) {
+      [...grid.children].forEach(child => child.remove());
+    }
+    grid.insertAdjacentHTML('beforeend', rows.map(card.html).join(''));
+    const empty = !grid.children.length;
+    if (type === 'hotel') document.querySelector('#stays').hidden = empty;
+    else if (type === 'testimonial' && empty) document.querySelector('#reviews').hidden = true;
+  });
+}
+
+async function loadPublishedCms() {
+  if (!cmsClient) return;
+  const [settings, items] = await Promise.all([
+    cmsClient.from('site_settings').select('content').eq('id', 'main').maybeSingle(),
+    cmsClient.from('site_items')
+      .select('type,title,subtitle,description,price_label,location,badge,image_url,image_alt,is_published,updated_by')
+      .eq('is_published', true).order('sort_order')
+  ]);
+  if (settings.error) console.warn('[Owner Studio] settings not loaded:', settings.error.message);
+  if (items.error) console.warn('[Owner Studio] items not loaded:', items.error.message);
+
+  studioContent = settings.data?.content || {};
+  applyStudioText();
+  applyStudioContact();
+  applyStudioLayout();
+  applyStudioItems(items.data || []);
+  updateFareCalculation();
+  if (typeof window.calcFloatingFare === 'function') window.calcFloatingFare(false);
+}
+
+function safeText(value) {
+  return String(value ?? '').replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
 }
 
 // Initialize
 setupLanguageSwitcher();
-refreshContactLinks();
 applyLanguage(currentLang);
-updateFareCalculation();
 initFloatingFareBar();
-loadPublishedCms();
+loadPublishedCms().catch(error => console.warn('[Owner Studio] content not loaded:', error));
